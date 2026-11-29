@@ -76,10 +76,26 @@ function cameraErrorMessage(error) {
  * Contenido de la ventana: cámara + casilla para lector físico o
  * para escribir el código a mano.
  */
-function BarcodeScanner({ onDetected, onCancel }) {
+/**
+ * Lector de códigos con la cámara (o con lector físico / a mano).
+ * continuous: sigue leyendo después de cada código (para contar
+ * inventario), con una pausa corta entre lecturas para no contar dos
+ * veces la misma unidad mientras sigue frente a la cámara.
+ */
+const CONTINUOUS_PAUSE_MS = 1500;
+
+export function BarcodeScanner({ onDetected, onCancel, continuous = false, cancelLabel = "Cancelar" }) {
 
     const videoRef = useRef(null);
     const detectedRef = useRef(false);
+    const lastDetectionRef = useRef(0);
+
+    // La cámara se abre una sola vez; así siempre se avisa a la versión
+    // actual de onDetected (en el modo continuo el padre va cambiando).
+    const onDetectedRef = useRef(onDetected);
+    useEffect(() => {
+        onDetectedRef.current = onDetected;
+    });
 
     const [cameraError, setCameraError] = useState(cameraSupportProblem);
     const [scanning, setScanning] = useState(false);
@@ -113,12 +129,23 @@ function BarcodeScanner({ onDetected, onCancel }) {
                             return;
                         }
 
+                        if (continuous) {
+                            const now = Date.now();
+                            if (now - lastDetectionRef.current < CONTINUOUS_PAUSE_MS) {
+                                return;
+                            }
+                            lastDetectionRef.current = now;
+                            navigator.vibrate?.(80);
+                            onDetectedRef.current(result.getText().trim());
+                            return;
+                        }
+
                         detectedRef.current = true;
                         scannerControls.stop();
 
                         navigator.vibrate?.(80);
 
-                        onDetected(result.getText().trim());
+                        onDetectedRef.current(result.getText().trim());
                     }
                 );
             })
@@ -159,6 +186,10 @@ function BarcodeScanner({ onDetected, onCancel }) {
 
         if (code) {
             onDetected(code);
+            // Contando: el campo queda listo para el siguiente código.
+            if (continuous) {
+                setManualCode("");
+            }
         }
     };
 
@@ -224,7 +255,7 @@ function BarcodeScanner({ onDetected, onCancel }) {
                     className="inv-button-secondary"
                     onClick={onCancel}
                 >
-                    Cancelar
+                    {cancelLabel}
                 </button>
             </div>
 

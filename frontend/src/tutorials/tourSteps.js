@@ -74,6 +74,27 @@ const TOURS = {
         ],
     },
 
+    "/inventory/count": {
+        title: "Contar inventario",
+        steps: [
+            {
+                target: ".count-scan",
+                title: "Escanea cada unidad",
+                text: "Con el lector o con la cámara, escanea cada producto: cada código suma 1. Abajo ves el último que sumaste.",
+            },
+            {
+                target: ".count-section",
+                title: "Productos sin código",
+                text: "Las empanadas o el tinto no tienen código: búscalos por nombre y escribe cuántos hay.",
+            },
+            {
+                target: ".count-actions",
+                title: "Guarda el conteo",
+                text: "Se ajustan solo los productos contados que no cuadran. Los que no escaneaste se quedan igual.",
+            },
+        ],
+    },
+
     "/products": {
         title: "Productos",
         steps: [

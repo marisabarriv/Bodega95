@@ -714,3 +714,261 @@
 
     font-size: 15px;
 }
+
+
+/* ---------- Bodega 95: contar inventario con escáner ---------- */
+
+.count-start {
+    display: inline-flex;
+    align-items: center;
+
+    margin-top: 6px;
+    padding: 10px 18px;
+
+    border-radius: 10px;
+
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.count-back {
+    color: var(--b95-accent);
+
+    font-weight: 600;
+}
+
+.count-tip {
+    margin: 0 0 14px;
+
+    color: var(--b95-text-muted);
+
+    font-size: 15px;
+}
+
+.count-scan,
+.count-section {
+    margin-bottom: 18px;
+    padding: 16px;
+
+    border: 1.5px solid var(--b95-line);
+    border-radius: 12px;
+
+    background: var(--b95-surface);
+}
+
+.count-section h2 {
+    margin: 0 0 12px;
+
+    font-size: 19px;
+}
+
+.count-scan-form label,
+.count-label {
+    display: block;
+
+    margin-bottom: 6px;
+
+    font-weight: 700;
+}
+
+.count-scan-row {
+    display: flex;
+    gap: 8px;
+}
+
+.count-scan-row input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 52px;
+
+    padding: 8px 12px;
+
+    border: 2px solid var(--b95-accent);
+    border-radius: 10px;
+
+    font-size: 18px;
+}
+
+.count-camera-button {
+    margin-top: 10px;
+}
+
+.count-last {
+    margin: 12px 0 0;
+    padding: 12px 14px;
+
+    border-radius: 10px;
+
+    background: #e3f4e5;
+    color: #1b5e20;
+
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.count-last-error {
+    background: #fde3e1;
+    color: #a11a1a;
+
+    font-size: 17px;
+}
+
+.count-search-results,
+.count-list,
+.count-missing,
+.count-confirm-list {
+    margin: 10px 0 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.count-search-results button {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    width: 100%;
+    padding: 10px 12px;
+
+    border: 0;
+    border-bottom: 1px solid var(--b95-line-soft);
+
+    background: none;
+    color: var(--b95-text);
+
+    font: inherit;
+    font-weight: 600;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.count-search-results button span {
+    color: var(--b95-text-muted);
+
+    font-weight: 400;
+}
+
+.count-list li {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+    gap: 8px 12px;
+
+    padding: 10px 0;
+
+    border-bottom: 1.5px solid var(--b95-line-soft);
+}
+
+.count-name {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    min-width: 0;
+}
+
+.count-name span {
+    color: var(--b95-text-muted);
+
+    font-size: 14px;
+}
+
+.count-controls {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.count-controls button {
+    width: 44px;
+    height: 44px;
+
+    border: 1.5px solid var(--b95-line);
+    border-radius: 10px;
+
+    background: var(--b95-soft);
+    color: var(--b95-text);
+
+    font-size: 22px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.count-controls input {
+    width: 72px;
+    height: 44px;
+
+    border: 1.5px solid var(--b95-line);
+    border-radius: 10px;
+
+    font-size: 18px;
+    text-align: center;
+}
+
+.count-diff {
+    min-width: 64px;
+    padding: 2px 10px;
+
+    border-radius: 999px;
+
+    font-weight: 700;
+    text-align: center;
+}
+
+.count-ok { background: #e3f4e5; color: #1b5e20; }
+.count-over { background: #fff4cc; color: #6b4e00; }
+.count-short { background: #fde3e1; color: #a11a1a; }
+
+.count-remove {
+    border: 0;
+
+    background: none;
+    color: var(--b95-text-muted);
+
+    font: inherit;
+    text-decoration: underline;
+
+    cursor: pointer;
+}
+
+.count-missing-toggle {
+    border: 0;
+
+    background: none;
+    color: var(--b95-heading);
+
+    font: inherit;
+    font-size: 18px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.count-missing li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px 12px;
+
+    padding: 8px 0;
+
+    border-bottom: 1px solid var(--b95-line-soft);
+}
+
+.count-confirm-list li {
+    padding: 4px 0;
+}
+
+@media (max-width: 600px) {
+    .count-list li {
+        grid-template-columns: 1fr auto;
+    }
+
+    .count-name {
+        grid-column: 1 / -1;
+    }
+}

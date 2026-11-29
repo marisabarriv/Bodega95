@@ -11,6 +11,7 @@ import SalesPage from "./pages/SalesPage";
 import PurchasesPage from "./pages/PurchasesPage";
 import ProfilePage from "./pages/ProfilePage";
 import CashClosingPage from "./pages/CashClosingPage";
+import InventoryCountPage from "./pages/InventoryCountPage";
 import RequireAdmin from "./components/RequireAdmin";
 import RequireAuth from "./components/RequireAuth";
 
@@ -44,6 +45,9 @@ function App() {
           <Route path="/products" element={<ProductsPage />} />
 
           <Route path="/inventory" element={<InventoryPage />} />
+
+          {/* Contar inventario escaneando: todos los roles (como los ajustes) */}
+          <Route path="/inventory/count" element={<InventoryCountPage />} />
 
           <Route path="/production" element={<Navigate to="/sale" replace />} />
 

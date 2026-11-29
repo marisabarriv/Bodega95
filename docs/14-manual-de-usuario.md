@@ -173,6 +173,19 @@ Cuando cuentes y el número no coincida, o algo se dañe o se venza:
 4. La app explica qué hará: *"Se registrará una salida de 2 unidades. El inventario quedará en 8."*
 5. Pulsa **Guardar ajuste**. El motivo (por ejemplo, *"Vencido – lote de la semana pasada"*) y tu usuario quedan en el historial.
 
+### Contar con escáner
+
+En **Inventario → Contar con escáner** se cuenta sin hacerlo a mano:
+
+1. Escanea **cada unidad** con el lector de códigos (o pulsa **Escanear con cámara** en el celular). Cada código suma 1 a su producto, y abajo se ve el último: *"Águila botella: 7"*. La cámara sigue leyendo; pasa una unidad a la vez.
+2. Si un código no está registrado en ningún producto, la app lo avisa en rojo y no suma nada.
+3. Lo que no tiene código (empanadas, tinto) se agrega con **Agregar un producto sin código**: búscalo por el nombre y escribe cuántos hay.
+4. En la lista **Contado** se ve cada producto con lo que dice el sistema y la diferencia. Con **− / +** o escribiendo el número se corrige un error.
+5. **Sin contar:** los productos que no escaneaste **se quedan igual**. Si alguno de verdad no hay, pulsa **No hay (0)**.
+6. Pulsa **Guardar conteo**. La app muestra qué productos va a ajustar y luego guarda cada ajuste con el motivo *"Error de conteo – conteo con escáner"*. Los que ya cuadraban no se tocan.
+
+El conteo a medias queda guardado en el celular: si se cierra la app, sigue donde iba. Conviene contar cuando no se esté vendiendo, porque una venta durante el conteo cambia las existencias.
+
 ### Historial de movimientos
 
 Cada entrada (+) y salida (−) queda con su origen (venta, compra o ajuste), la fecha y quién la registró. Se puede filtrar por producto, tipo, origen, usuario y fechas. Sin fechas se muestran los últimos 30 días; se puede consultar hasta 3 meses de una vez.

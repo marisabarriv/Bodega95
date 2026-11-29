@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import useAutoRefresh from "../hooks/useAutoRefresh";
 
 import Modal from "../components/Modal";
@@ -195,6 +196,9 @@ function InventoryPage() {
                     Existencias actuales, alertas de reposición e
                     historial de entradas y salidas.
                 </p>
+                <Link to="/inventory/count" className="inv-button-primary count-start">
+                    Contar con escáner
+                </Link>
             </div>
 
             {error && <div className="result error inv-result">{error}</div>}
