@@ -149,7 +149,7 @@ class CashClosingFlowTest extends IntegrationTestBase {
 
         assertThat(cashClosingService.preview(day).closing().id()).isEqualTo(closing.id());
         assertThat(cashClosingService.findClosings(day, day))
-                .extracting(CashClosingResponse::id).containsExactly(closing.id());
+                .extracting(response -> response.id()).containsExactly(closing.id());
     }
 
     @Test

@@ -35,7 +35,7 @@ public class InventoryServiceImpl implements InventoryService {
 
         Map<UUID, Inventory> inventoryByProduct = inventoryRepository.findAll()
                 .stream()
-                .collect(Collectors.toMap(Inventory::getId, Function.identity()));
+                .collect(Collectors.toMap(inventory -> inventory.getId(), Function.identity()));
 
         // Se parte de los productos activos (no de la tabla inventory):
         // un producto sin movimientos también debe aparecer, con 0.

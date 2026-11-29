@@ -12,7 +12,6 @@ import org.springframework.transaction.annotation.Transactional;
 import com.bodega95.backend.common.exception.BusinessException;
 import com.bodega95.backend.common.exception.ResourceNotFoundException;
 import com.bodega95.backend.common.util.UnitUtils;
-import com.bodega95.backend.inventory.entity.Inventory;
 import com.bodega95.backend.inventory.repository.InventoryRepository;
 import com.bodega95.backend.inventorymovement.service.InventoryMovementService;
 import com.bodega95.backend.product.entity.Product;
@@ -85,7 +84,7 @@ public class ProductionServiceImpl implements ProductionService {
         // Aviso temprano con un mensaje claro. La validación definitiva
         // se hace al descontar, con la fila de inventario bloqueada.
         BigDecimal availableFabric = inventoryRepository.findById(fabric.getId())
-                .map(Inventory::getQuantity)
+                .map(inventory -> inventory.getQuantity())
                 .orElse(BigDecimal.ZERO);
 
         if (availableFabric.compareTo(totalFabricQuantity) < 0) {

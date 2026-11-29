@@ -52,7 +52,7 @@ public class AccessAttemptStore {
         List<OffsetDateTime> found = jdbc.queryForList(
                 "SELECT locked_until FROM access_attempt WHERE attempt_key = ? AND locked_until > ?",
                 OffsetDateTime.class, key, utc(now));
-        return found.stream().findFirst().map(OffsetDateTime::toInstant);
+        return found.stream().findFirst().map(time -> time.toInstant());
     }
 
     /**
@@ -83,7 +83,7 @@ public class AccessAttemptStore {
                 RETURNING attempts, locked_until
                 """, (row, n) -> new Count(row.getInt("attempts"),
                         Optional.ofNullable(row.getObject("locked_until", OffsetDateTime.class))
-                                .map(OffsetDateTime::toInstant)),
+                                .map(time -> time.toInstant())),
                 key, kind, accountHash, utc(now), limit, lockEnd,
                 cutoff, cutoff, cutoff, limit, lockEnd);
     }

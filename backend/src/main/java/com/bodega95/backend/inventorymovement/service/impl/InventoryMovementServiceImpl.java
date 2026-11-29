@@ -223,7 +223,7 @@ public class InventoryMovementServiceImpl implements InventoryMovementService {
                 // de la misma transacción, ya bloqueada).
                 BigDecimal currentQuantity = inventoryRepository
                                 .findByIdForUpdate(productId)
-                                .map(Inventory::getQuantity)
+                                .map(inventory -> inventory.getQuantity())
                                 .orElse(BigDecimal.ZERO);
 
                 BigDecimal difference = countedQuantity.subtract(currentQuantity);

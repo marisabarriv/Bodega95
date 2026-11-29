@@ -37,7 +37,7 @@ public class CorsConfig {
 
         configuration.setAllowedOriginPatterns(
                 Arrays.stream(allowedOrigins.split(","))
-                        .map(String::trim)
+                        .map(origin -> origin.trim())
                         .filter(origin -> !origin.isEmpty())
                         .toList()
         );

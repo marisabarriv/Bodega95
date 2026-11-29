@@ -59,8 +59,8 @@ public class CashClosingServiceImpl implements CashClosingService {
 
         return new CashClosingPreviewResponse(
                 day,
-                previous.map(CashClosing::getCashLeft).orElse(null),
-                previous.map(CashClosing::getBusinessDate).orElse(null),
+                previous.map(c -> c.getCashLeft()).orElse(null),
+                previous.map(c -> c.getBusinessDate()).orElse(null),
                 sales.salesCount(),
                 money(sales.total()),
                 money(sales.cash()),
@@ -109,7 +109,7 @@ public class CashClosingServiceImpl implements CashClosingService {
         // La base es lo que se dejó en la caja en el cierre anterior. Solo
         // el primer día (sin cierre anterior) se toma la que se escribió.
         BigDecimal openingBase = previousClosing(day)
-                .map(CashClosing::getCashLeft)
+                .map(c -> c.getCashLeft())
                 .orElseGet(() -> {
                     if (request.getOpeningBase() == null) {
                         throw new BusinessException(
