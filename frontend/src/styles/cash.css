@@ -1,0 +1,293 @@
+/* =========================================================
+   Caja (Bodega 95): cierre diario y gastos de caja
+   ========================================================= */
+
+.cash-day {
+    margin-bottom: 12px;
+}
+
+.cash-title {
+    margin: 8px 0 12px;
+
+    font-size: 22px;
+}
+
+.cash-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.cash-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    padding: 14px 16px;
+
+    border: 1.5px solid var(--b95-line);
+    border-radius: 12px;
+
+    background: var(--b95-surface);
+}
+
+.cash-card span {
+    color: var(--b95-text-muted);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.cash-card strong {
+    color: var(--b95-text);
+
+    font-size: 24px;
+}
+
+.cash-card small {
+    color: var(--b95-text-muted);
+
+    font-size: 14px;
+}
+
+.cash-card-main {
+    border-color: var(--b95-accent);
+
+    background: var(--b95-soft);
+
+    box-shadow: inset 0 4px 0 var(--b95-gold);
+}
+
+.cash-section {
+    margin-bottom: 24px;
+    padding: 16px;
+
+    border: 1.5px solid var(--b95-line);
+    border-radius: 12px;
+
+    background: var(--b95-surface);
+}
+
+.cash-section h2 {
+    margin: 0 0 14px;
+
+    font-size: 20px;
+}
+
+.cash-expenses,
+.cash-history {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0 0 14px;
+    padding: 0;
+
+    list-style: none;
+}
+
+.cash-expenses li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    padding: 10px 0;
+
+    border-bottom: 1.5px solid var(--b95-line-soft);
+}
+
+.cash-expenses li div {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.cash-expenses span {
+    color: var(--b95-text-muted);
+
+    font-size: 14px;
+}
+
+.cash-expense-form,
+.cash-close-fields {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    align-items: end;
+    gap: 12px;
+}
+
+.cash-expense-form label,
+.cash-close-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    font-weight: 600;
+}
+
+.cash-expense-form input,
+.cash-close-fields input {
+    min-height: 48px;
+
+    padding: 8px 12px;
+
+    border: 1.5px solid var(--b95-line);
+    border-radius: 10px;
+
+    font-size: 17px;
+}
+
+.cash-expense-form button {
+    min-height: 48px;
+}
+
+.cash-expense-form .result {
+    grid-column: 1 / -1;
+}
+
+.cash-wide {
+    grid-column: 1 / -1;
+}
+
+.cash-close-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.cash-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    margin: 0;
+    padding: 12px 16px;
+
+    border-radius: 12px;
+
+    background: var(--b95-soft);
+}
+
+.cash-lines div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+
+    font-size: 17px;
+}
+
+.cash-lines dd {
+    margin: 0;
+
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.cash-line-total {
+    padding-top: 6px;
+
+    border-top: 1.5px solid var(--b95-line);
+
+    font-size: 19px !important;
+}
+
+.cash-diff {
+    padding: 2px 10px;
+
+    border-radius: 999px;
+
+    font-size: 16px;
+}
+
+.cash-ok {
+    background: #e3f4e5;
+    color: #1b5e20;
+}
+
+.cash-over {
+    background: #fff4cc;
+    color: #6b4e00;
+}
+
+.cash-short {
+    background: #fde3e1;
+    color: #a11a1a;
+}
+
+.cash-close-button {
+    align-self: flex-start;
+
+    min-width: 200px;
+}
+
+.cash-closed {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cash-closed-title {
+    margin: 0;
+
+    color: #1b5e20;
+
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.cash-notes,
+.cash-confirm-text {
+    margin: 0;
+
+    font-size: 16px;
+}
+
+.cash-history-row {
+    display: grid;
+    grid-template-columns: 110px 1fr auto;
+    align-items: center;
+    gap: 6px 12px;
+
+    width: 100%;
+
+    padding: 12px 8px;
+
+    border: 0;
+    border-bottom: 1.5px solid var(--b95-line-soft);
+
+    background: none;
+    color: var(--b95-text);
+
+    font: inherit;
+    text-align: left;
+
+    cursor: pointer;
+}
+
+.cash-history-row:hover {
+    background: var(--b95-soft);
+}
+
+.cash-history-row small {
+    grid-column: 2 / -1;
+
+    color: var(--b95-text-muted);
+}
+
+.cash-history-day {
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .cash-history-row {
+        grid-template-columns: 1fr auto;
+    }
+
+    .cash-history-row > span:nth-child(2),
+    .cash-history-row small {
+        grid-column: 1 / -1;
+    }
+}

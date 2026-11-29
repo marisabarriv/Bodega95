@@ -1,0 +1,129 @@
+spring:
+  application:
+    name: backend
+
+  profiles:
+    # Perfil por defecto: dev. En producción se arranca con
+    # SPRING_PROFILES_ACTIVE=prod (ver docs/06-despliegue.md).
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+
+  config:
+    # Carga backend/.env (si existe) al arrancar desde la carpeta backend.
+    # Formato: CLAVE=valor, una por línea, sin comillas.
+    # Las variables de entorno reales del sistema tienen prioridad.
+    # Plantilla: backend/.env.example
+    import: optional:file:.env[.properties]
+
+  datasource:
+    hikari:
+      # Conexiones simultáneas a PostgreSQL. 10 atendió 40 usuarios a la vez
+      # en la prueba de carga (docs/12-rendimiento-y-monitoreo.md).
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+      # Si la base no responde en 10 s, se avisa en lugar de esperar 30 s.
+      connection-timeout: 10000
+      # Aviso en el log si una conexión queda tomada más de 60 s.
+      leak-detection-threshold: 60000
+
+  jpa:
+    open-in-view: false
+    properties:
+      hibernate:
+        # Carga en bloque las relaciones de las listas (producto, usuario,
+        # tipo de movimiento, pagos...) en lugar de una consulta por fila.
+        default_batch_fetch_size: 100
+
+  mvc:
+    # No registrar en el log las excepciones ya manejadas: incluían
+    # los valores rechazados de los formularios (¡contraseñas!).
+    log-resolved-exception: false
+
+  servlet:
+    multipart:
+      # Foto de perfil: máximo 20 MB (regla de negocio).
+      max-file-size: 20MB
+      max-request-size: 21MB
+
+server:
+  tomcat:
+    # Leer el resto de un archivo demasiado grande para poder responder
+    # "máximo 20 MB" en lugar de cortar la conexión.
+    max-swallow-size: 30MB
+
+app:
+  # Valor que se cobra por cada domicilio (pesos). Lo fija el servidor.
+  delivery-fee: ${DELIVERY_FEE:1000}
+
+  cors:
+    # Orígenes del frontend que pueden llamar a la API (separados por comas).
+    # Desarrollo: cualquier puerto de localhost. Producción: el dominio real.
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:http://localhost:[*],http://127.0.0.1:[*]}
+
+  security:
+    login:
+      # Protección contra adivinar contraseñas. Fallos permitidos en la
+      # ventana de lock-minutes antes de bloquear:
+      #   max-attempts              una cuenta desde una misma conexión
+      #   max-attempts-per-address  una conexión, con cualquier cuenta
+      #   max-attempts-per-account  una cuenta, desde muchas conexiones
+      max-attempts: ${LOGIN_MAX_ATTEMPTS:5}
+      max-attempts-per-address: ${LOGIN_MAX_ATTEMPTS_PER_ADDRESS:30}
+      max-attempts-per-account: ${LOGIN_MAX_ATTEMPTS_PER_ACCOUNT:50}
+      lock-minutes: ${LOGIN_LOCK_MINUTES:15}
+
+    register:
+      # Registro público: cuentas nuevas por conexión y en total, en la
+      # ventana indicada. Un administrador puede crear usuarios sin límite.
+      max-per-address: ${REGISTER_MAX_PER_ADDRESS:10}
+      max-total: ${REGISTER_MAX_TOTAL:30}
+      window-minutes: ${REGISTER_WINDOW_MINUTES:60}
+
+  monitoring:
+    # Las consultas que tarden más que esto quedan en el log como "Lenta".
+    slow-request-ms: ${SLOW_REQUEST_MS:1000}
+    # Cada cuánto se revisa el estado (base de datos y disco), en ms.
+    health-check-ms: 300000
+
+# =========================================================
+# Estado del sistema: GET /actuator/health
+# Responde {"status":"UP"} con el estado de la base de datos y del disco,
+# sin detalles internos.
+# Versión instalada: GET /actuator/info (versión, fecha de compilación y
+# commit). Es lo único que se publica de Actuator.
+# =========================================================
+info:
+  app:
+    # Lo define el kit de despliegue al compilar (deploy/deploy.sh).
+    commit: ${APP_COMMIT:desconocido}
+
+management:
+  info:
+    env:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+  endpoint:
+    health:
+      show-components: always
+      show-details: never
+  health:
+    diskspace:
+      # "DOWN" si quedan menos de esto libres en el disco del backend.
+      threshold: ${DISK_MIN_FREE:2GB}
+
+# =========================================================
+# Log en archivo con rotación (además de la consola).
+# backend/logs/bodega95.log; cada archivo hasta 10 MB, se guardan
+# 30 días y nunca más de 300 MB en total.
+# =========================================================
+logging:
+  file:
+    name: ${LOG_FILE:logs/bodega95.log}
+  logback:
+    rollingpolicy:
+      max-file-size: 10MB
+      max-history: 30
+      total-size-cap: 300MB
+  level:
+    com.bodega95: INFO

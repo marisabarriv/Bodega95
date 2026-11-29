@@ -1,0 +1,283 @@
+/* =========================================================
+   HISTORIAL DE VENTAS  (usuarios 45+)
+   Reutiliza la estructura visual de styles/inventory.css
+   (tarjetas .inv-card, filas .inv-row). Aquí solo lo propio.
+   ========================================================= */
+
+.sales-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sales-summary .inv-card-number {
+    font-size: 34px;
+}
+
+.sales-row-names {
+    color: #1f1f1f;
+
+    font-size: 16px;
+
+    overflow-wrap: anywhere;
+}
+
+.sales-row-total {
+    font-size: 24px;
+}
+
+.sales-special-tag,
+.sales-special-line {
+    align-self: flex-start;
+
+    color: #7a4b00;
+
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.sales-special-tag {
+    padding: 2px 8px;
+
+    border: 1.5px solid #7a4b00;
+    border-radius: 999px;
+
+    background: #fff4dc;
+}
+
+
+/* ---------- Detalle ---------- */
+
+.sales-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sales-detail-meta {
+    margin: 0;
+
+    color: #3d3d3d;
+
+    font-size: 17px;
+}
+
+.sales-detail-items {
+    display: flex;
+    flex-direction: column;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.sales-detail-items li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 12px 0;
+
+    border-bottom: 1.5px solid var(--b95-line-soft);
+}
+
+.sales-detail-items li div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+
+    min-width: 0;
+}
+
+.sales-detail-items strong {
+    color: #1f1f1f;
+
+    font-size: 18px;
+}
+
+.sales-detail-items span {
+    color: #3d3d3d;
+
+    font-size: 16px;
+}
+
+.sales-detail-items b {
+    color: #1f1f1f;
+
+    font-size: 18px;
+
+    white-space: nowrap;
+}
+
+.sales-detail-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 14px 16px;
+
+    border-radius: 12px;
+
+    background: var(--b95-soft);
+}
+
+.sales-detail-total span {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.sales-detail-total strong {
+    font-size: 28px;
+}
+
+@media (max-width: 600px) {
+
+    .sales-summary {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Periodo del historial: atajos arriba, fechas debajo */
+.sales-period .inv-filters {
+    grid-column: 1 / -1;
+}
+
+
+/* ---------- Bodega 95: pago, desglose y ventas por hora ---------- */
+
+.sales-pay-tag {
+    color: var(--b95-text-muted);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.sales-download {
+    margin-left: auto;
+}
+
+.sales-detail-delivery {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 0 16px;
+
+    font-size: 17px;
+}
+
+.sales-breakdown {
+    margin-bottom: 18px;
+    padding: 16px;
+
+    border: 1.5px solid var(--b95-line);
+    border-radius: 12px;
+
+    background: var(--b95-surface);
+}
+
+.sales-breakdown h2 {
+    margin: 0 0 12px;
+
+    font-size: 19px;
+}
+
+.sales-breakdown-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+    gap: 12px;
+
+    margin: 0;
+}
+
+.sales-breakdown-grid div {
+    padding: 10px 12px;
+
+    border-radius: 10px;
+
+    background: var(--b95-soft);
+}
+
+.sales-breakdown-grid dt {
+    color: var(--b95-text-muted);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.sales-breakdown-grid dd {
+    margin: 4px 0 0;
+
+    color: var(--b95-text);
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.sales-breakdown-grid dd span {
+    color: var(--b95-text-muted);
+
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.sales-hours {
+    margin-top: 16px;
+}
+
+.sales-hours-title {
+    margin: 0 0 8px;
+
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.sales-hours-title span {
+    color: var(--b95-text-muted);
+
+    font-weight: 600;
+}
+
+.sales-hours-bars {
+    display: grid;
+    grid-template-columns: repeat(13, minmax(0, 1fr));
+    gap: 4px;
+
+    height: 120px;
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.sales-hours-bars li {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.sales-hours-bar {
+    width: 100%;
+    max-width: 28px;
+
+    border-radius: 4px 4px 0 0;
+
+    background: var(--b95-accent);
+}
+
+.sales-hours-label {
+    color: var(--b95-text-muted);
+
+    font-size: 12px;
+}
+
+.sales-hours-note {
+    margin: 8px 0 0;
+
+    color: var(--b95-text-muted);
+
+    font-size: 14px;
+}

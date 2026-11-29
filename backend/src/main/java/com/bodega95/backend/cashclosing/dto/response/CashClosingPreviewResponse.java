@@ -1,0 +1,25 @@
+package com.bodega95.backend.cashclosing.dto.response;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.List;
+
+/**
+ * Lo que el sistema calcula para el cierre de un día.
+ * cashSalesMinusExpenses es el efectivo que debe haber además de la base:
+ * ventas en efectivo - gastos de caja. Si el día ya se cerró, closing trae
+ * el cierre guardado; si no, es null.
+ */
+public record CashClosingPreviewResponse(
+        LocalDate businessDate,
+        long salesCount,
+        BigDecimal totalSales,
+        BigDecimal cashSales,
+        BigDecimal transferSales,
+        long deliveryCount,
+        BigDecimal deliveryFees,
+        BigDecimal cashExpenses,
+        BigDecimal cashSalesMinusExpenses,
+        List<CashExpenseResponse> expenses,
+        CashClosingResponse closing) {
+}

@@ -1,0 +1,46 @@
+# =========================================================
+# Perfil de PRUEBAS (./mvnw test)
+# Usa una base de datos PostgreSQL SEPARADA, nunca la de trabajo:
+#   createdb -U postgres bodega95_test
+# Se puede cambiar con TEST_DB_URL, TEST_DB_USERNAME y TEST_DB_PASSWORD.
+# =========================================================
+spring:
+  datasource:
+    url: ${TEST_DB_URL:jdbc:postgresql://localhost:5432/bodega95_test}
+    username: ${TEST_DB_USERNAME:postgres}
+    password: ${TEST_DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+# Las pruebas no usan la documentación interactiva de la API.
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+
+jwt:
+  secret: clave-solo-para-pruebas-automaticas-no-usar-en-ningun-otro-lado
+  expiration: 3600000
+
+initial-admin:
+  username: admintest
+  phone: "3009998877"
+  password: Prueba123
+
+logging:
+  file:
+    name: target/test-logs/bodega95.log
+  level:
+    root: WARN
+    com.bodega95: WARN
+    # El registro de operaciones se prueba en RequestLoggingTest.
+    com.bodega95.backend.common.monitoring: INFO
