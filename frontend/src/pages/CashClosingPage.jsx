@@ -96,11 +96,14 @@ function CashClosingPage() {
         // el vendedor solo ve y anota los gastos de caja de hoy.
         const load = admin
             ? CashService.preview(day === todayText ? undefined : day)
-            : CashService.findExpenses().then((expenses) => ({
-                businessDate: todayText,
-                expenses: Array.isArray(expenses) ? expenses : [],
-                closing: null,
-            }));
+            : Promise.all([CashService.findExpenses(), CashService.isClosed()])
+                .then(([expenses, status]) => ({
+                    businessDate: todayText,
+                    expenses: Array.isArray(expenses) ? expenses : [],
+                    closing: null,
+                    // El vendedor no ve el cierre, solo si ya se hizo.
+                    closedToday: Boolean(status?.closed),
+                }));
 
         load
             .then((data) => {
@@ -416,7 +419,7 @@ function CashClosingPage() {
                         </ul>
                     )}
 
-                    {!saved && (
+                    {!saved && !preview.closedToday && (
                         <form className="cash-expense-form" onSubmit={handleAddExpense}>
                             <label>
                                 <span>¿En qué se gastó?</span>
@@ -453,7 +456,11 @@ function CashClosingPage() {
                 {/* CIERRE (por ahora solo ADMIN) */}
 
                 {!admin ? (
-                    <p className="inv-message">El cierre de caja lo hace un socio.</p>
+                    <p className="inv-message">
+                        {preview.closedToday
+                            ? "La caja de hoy ya se cerró: no se pueden anotar más gastos hoy."
+                            : "El cierre de caja lo hace un socio."}
+                    </p>
                 ) : (
                 <section className="cash-section">
                     <h2>Cierre de caja</h2>

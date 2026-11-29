@@ -23,6 +23,7 @@ import {
   formatNumber,
   formatQuantity,
   isWholeUnit,
+  unitLabel,
 } from "../utils/inventoryFormat";
 
 import "../styles/new-sale.css";
@@ -328,7 +329,7 @@ function NewSalePage() {
       return;
     }
 
-    // Se agrega 1 (o lo que quede, si es menos de 1 metro).
+    // Se agrega 1 (o lo que quede, si es menos de 1 kg, L u oz).
     const step = Math.min(1, remaining);
 
     setCartMessage("");
@@ -363,6 +364,9 @@ function NewSalePage() {
           quantity: step,
 
           wholeUnit: isWholeUnit(unitAbbreviation, unitName),
+
+          // Abreviatura para mostrar en el carrito (kg, L, oz...).
+          unit: unitLabel(unitAbbreviation, unitName),
         },
       ];
     });
@@ -694,7 +698,7 @@ function NewSalePage() {
           lines: cart.map((item) => ({
             name: item.name,
             quantity: round2(item.quantity),
-            unit: item.wholeUnit ? "und" : "",
+            unit: item.wholeUnit ? "und" : item.unit ?? "",
             price: round2(item.price),
           })),
           estimatedTotal: totalToCharge,
@@ -935,7 +939,7 @@ function NewSalePage() {
                       <p>
                         {money(product.unitPrice)}
                         <span className="pos-price-unit">
-                          {wholeUnit ? " c/u" : " por metro"}
+                          {wholeUnit ? " c/u" : ` por ${unitLabel(unitAbbreviation, unitName)}`}
                         </span>
                       </p>
 
@@ -995,7 +999,7 @@ function NewSalePage() {
 
                         <span className="pos-cart-price">
                           {money(item.price)}
-                          {item.wholeUnit ? " c/u" : " por metro"}
+                          {item.wholeUnit ? " c/u" : ` por ${item.unit ?? ""}`}
                           {isSpecial && (
                             <span className="pos-special-tag">
                               Precio especial
@@ -1042,7 +1046,7 @@ function NewSalePage() {
                               onBlur={() => handleQuantityBlur(item)}
                               aria-label={`Cantidad de ${item.name}`}
                             />
-                            <span>m</span>
+                            <span>{item.unit}</span>
                           </label>
                         )}
 
@@ -1173,7 +1177,7 @@ function NewSalePage() {
                   {discountPercent > 0
                     ? `${formatNumber(discountPercent)} % · ahorra ${money(
                         selectedCartItem.originalPrice - priceNumber,
-                      )} por ${selectedCartItem.wholeUnit ? "unidad" : "metro"}`
+                      )} por ${selectedCartItem.wholeUnit ? "unidad" : selectedCartItem.unit ?? "unidad"}`
                     : "Sin descuento (precio normal)"}
                 </div>
               </div>

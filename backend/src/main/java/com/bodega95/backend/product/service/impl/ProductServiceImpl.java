@@ -385,29 +385,14 @@ public class ProductServiceImpl implements ProductService {
     // =========================================
 
     /**
-     * RN-05: el precio de compra y el precio unitario son el mismo
-     * concepto. Si no llega precio de compra se usa el unitario; si
-     * llega uno distinto se rechaza.
+     * RN-05 (Bodega 95): el precio de compra es el COSTO del producto y
+     * lo pone la última compra; puede ser distinto del precio de venta.
+     * Es opcional: si no llega, al crear queda vacío hasta la primera
+     * compra y al editar se conserva el que tenía (el mapper ignora los
+     * valores nulos). Que no sea negativo lo valida ProductRequest.
      */
     static void validatePrices(ProductRequest request) {
-
-        if (request.getUnitPrice() == null) {
-            return;
-        }
-
-        if (request.getPurchasePrice() == null) {
-
-            request.setPurchasePrice(request.getUnitPrice());
-
-            return;
-        }
-
-        if (request.getPurchasePrice().compareTo(request.getUnitPrice()) != 0) {
-
-            throw new IllegalArgumentException(
-                    "El precio de compra y el precio unitario deben ser iguales."
-            );
-        }
+        // Sin reglas adicionales: el costo no depende del precio de venta.
     }
 
 

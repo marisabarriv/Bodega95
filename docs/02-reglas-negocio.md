@@ -84,9 +84,7 @@ La cantidad podrá contener valores decimales.
 
 Cada producto tendrá un precio base asociado.
 
-El precio de compra y el precio unitario se consideran actualmente como el mismo concepto dentro del modelo funcional del sistema.
-
-El backend lo garantiza: si no se envía precio de compra se usa el precio unitario, y si se envía uno distinto la operación se rechaza.
+En Bodega 95 el **precio de compra es el costo** del producto y puede ser distinto del precio de venta. Lo actualiza cada compra con su costo por unidad (RN de compras por paquete). Al crear un producto queda vacío hasta la primera compra, y editar el producto no lo cambia.
 
 ---
 

@@ -58,14 +58,15 @@ class ProductRulesTest {
     // ---------- precios ----------
 
     @Test
-    void sinPrecioDeCompraSeUsaElUnitario() {
+    void sinPrecioDeCompraElCostoQuedaVacio() {
         ProductRequest request = ProductRequest.builder()
                 .unitPrice(new BigDecimal("50000"))
                 .build();
 
         ProductServiceImpl.validatePrices(request);
 
-        assertThat(request.getPurchasePrice()).isEqualByComparingTo("50000");
+        // Al editar, un costo vacío no reemplaza el de la última compra.
+        assertThat(request.getPurchasePrice()).isNull();
     }
 
     @Test
@@ -80,14 +81,15 @@ class ProductRulesTest {
     }
 
     @Test
-    void preciosDistintosSeRechazan() {
+    void elCostoPuedeSerDistintoDelPrecioDeVenta() {
         ProductRequest request = ProductRequest.builder()
-                .unitPrice(new BigDecimal("50000"))
-                .purchasePrice(new BigDecimal("40000"))
+                .unitPrice(new BigDecimal("2500"))
+                .purchasePrice(new BigDecimal("900"))
                 .build();
 
-        assertThatThrownBy(() -> ProductServiceImpl.validatePrices(request))
-                .isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> ProductServiceImpl.validatePrices(request))
+                .doesNotThrowAnyException();
+        assertThat(request.getPurchasePrice()).isEqualByComparingTo("900");
     }
 
     // ---------- cantidades ----------

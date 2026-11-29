@@ -44,6 +44,14 @@ const CashService = {
         });
     },
 
+    /** { closed } — si la caja de hoy ya se cerró (sin montos). Vendedor y ADMIN. */
+    isClosed(date) {
+        const query = date ? `?date=${date}` : "";
+        return request(`/api/cash-expenses/closed${query}`, {
+            fallbackMessage: "No fue posible consultar la caja del día.",
+        });
+    },
+
     /** Anotar un gasto de caja: { businessDate, description, amount, clientRequestId }. */
     addExpense(expense) {
         return request("/api/cash-expenses", {

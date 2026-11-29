@@ -250,9 +250,8 @@ function ProductForm({ product = null, onSuccess, onCancel }) {
 
       name: form.name.trim(),
 
-      // El precio de compra y el precio
-      // unitario representan el mismo concepto.
-      purchasePrice: price,
+      // El costo (purchasePrice) lo pone la última compra: no se envía,
+      // así editar el producto no lo borra.
 
       unitPrice: price,
 

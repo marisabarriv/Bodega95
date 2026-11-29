@@ -24,6 +24,9 @@ public interface CashClosingService {
     /** Anota un gasto pagado con plata de la caja. */
     CashExpenseResponse addExpense(CashExpenseRequest request);
 
+    /** true si el día (hoy, si no se indica) ya tiene cierre de caja. */
+    boolean isClosed(LocalDate date);
+
     /** Gastos de caja de un día. */
     List<CashExpenseResponse> findExpenses(LocalDate date);
 }

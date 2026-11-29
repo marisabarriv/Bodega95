@@ -215,6 +215,12 @@ public class CashClosingServiceImpl implements CashClosingService {
 
     @Override
     @Transactional(readOnly = true)
+    public boolean isClosed(LocalDate date) {
+        return closingRepository.existsByBusinessDate(resolveDay(date));
+    }
+
+    @Override
+    @Transactional(readOnly = true)
     public List<CashExpenseResponse> findExpenses(LocalDate date) {
 
         return expenseRepository

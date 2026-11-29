@@ -24,9 +24,10 @@ import lombok.RequiredArgsConstructor;
 
 /**
  * Cierre de caja y gastos de caja.
- * Vendedor y administrador: vista previa, cierre y gastos del día de hoy.
- * Solo administrador: historial de cierres (GET /api/cash-closings, ver
- * SecurityConfig) y días anteriores.
+ * Vendedor: solo los gastos de caja de hoy y saber si la caja de hoy ya
+ * se cerró (/api/cash-expenses/**).
+ * Solo administrador, por ahora: vista previa con los totales, cierre,
+ * historial y días anteriores (/api/cash-closings/**, ver SecurityConfig).
  */
 @RestController
 @RequiredArgsConstructor
@@ -60,6 +61,17 @@ public class CashClosingController {
     @ResponseStatus(HttpStatus.CREATED)
     public CashExpenseResponse addExpense(@Valid @RequestBody CashExpenseRequest request) {
         return cashClosingService.addExpense(request);
+    }
+
+    /**
+     * Si la caja del día ya se cerró (sin montos). Lo usa el vendedor para
+     * dejar de ofrecer «Anotar gasto» después del cierre.
+     */
+    @GetMapping("/api/cash-expenses/closed")
+    public java.util.Map<String, Object> isClosed(
+            @RequestParam(required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        return java.util.Map.of("closed", cashClosingService.isClosed(date));
     }
 
     @GetMapping("/api/cash-expenses")

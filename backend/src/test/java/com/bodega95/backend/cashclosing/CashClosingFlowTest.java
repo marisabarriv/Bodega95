@@ -147,6 +147,7 @@ class CashClosingFlowTest extends IntegrationTestBase {
                 .businessDate(day).description("Bolsas").amount(BigDecimal.TEN).build()))
                 .isInstanceOf(BusinessException.class);
 
+        assertThat(cashClosingService.isClosed(day)).isTrue();
         assertThat(cashClosingService.preview(day).closing().id()).isEqualTo(closing.id());
         assertThat(cashClosingService.findClosings(day, day))
                 .extracting(response -> response.id()).containsExactly(closing.id());
@@ -258,6 +259,11 @@ class CashClosingFlowTest extends IntegrationTestBase {
                 .andExpect(status().isCreated());
         mvc.perform(get("/api/expiring-products").with(seller))
                 .andExpect(status().isOk());
+        // Puede saber si la caja de hoy ya se cerró (sin ver montos).
+        mvc.perform(get("/api/cash-expenses/closed").with(seller))
+                .andExpect(status().isOk())
+                .andExpect(org.springframework.test.web.servlet.result.MockMvcResultMatchers
+                        .jsonPath("$.closed").isBoolean());
 
         // No puede anotar gastos de días anteriores.
         mvc.perform(post("/api/cash-expenses").with(seller)

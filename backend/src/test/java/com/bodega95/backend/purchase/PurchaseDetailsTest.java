@@ -77,6 +77,31 @@ class PurchaseDetailsTest extends IntegrationTestBase {
     }
 
     @Test
+    void editarElProductoNoBorraElCostoDeLaUltimaCompra() {
+
+        var salsera = saleProduct("500", "0");
+        purchaseService.create(PurchaseRequest.builder()
+                .total(new BigDecimal("6200"))
+                .items(List.of(PurchaseItemRequest.builder()
+                        .productId(salsera.getId())
+                        .quantity(new BigDecimal("50"))
+                        .packagePrice(new BigDecimal("6200"))
+                        .unitsPerPackage(50)
+                        .build()))
+                .build());
+
+        // El socio cambia el precio de venta: el costo sigue en $124.
+        productService.update(salsera.getId(), product("Comida", "und", "600", null)
+                .name(salsera.getName())
+                .initialStock(null)
+                .build());
+
+        var saved = productRepository.findById(salsera.getId()).orElseThrow();
+        assertThat(saved.getUnitPrice()).isEqualByComparingTo("600");
+        assertThat(saved.getPurchasePrice()).isEqualByComparingTo("124");
+    }
+
+    @Test
     void paqueteIncompletoOSinCostoNoSeAcepta() {
 
         UUID producto = saleProduct("500", "0").getId();
