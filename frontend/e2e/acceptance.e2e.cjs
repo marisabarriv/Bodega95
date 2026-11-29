@@ -369,8 +369,8 @@ const checked = (page, name) => page.getByRole('radio', { name, exact: true }).g
             'domicilio de $1.000 fijado por el servidor; $4.000 por Nequi');
         await seller.getByRole('button', { name: 'Nueva venta' }).click();
         await admin.goto(APP + '/sales');
-        check(await visible(admin.locator('.sales-row', { hasText: 'Nequi / transferencia · Domicilio (bodega 37)' })),
-            'en Ventas se ve «Nequi / transferencia · Domicilio (bodega 37)»');
+        check(await visible(admin.locator('.sales-row', { hasText: 'Nequi / Transferencia · Domicilio (bodega 37)' })),
+            'en Ventas se ve «Nequi / Transferencia · Domicilio (bodega 37)»');
     });
 
     await scenario('13', 'Vender', 'Pago mixto', seller, async () => {
@@ -494,8 +494,8 @@ const checked = (page, name) => page.getByRole('radio', { name, exact: true }).g
             Object.fromEntries(rows.map((row) => [row.querySelector('dt').innerText.trim(), row.querySelector('dd').innerText.trim()])));
         const preview = await api('/api/cash-closings/preview', { token: adminToken });
         check(shown['Efectivo'] === money(cash) && Number(preview.cashSales) === cash, `Efectivo ${shown['Efectivo']} = ventas de hoy = caja (${money(preview.cashSales)})`);
-        check(shown['Nequi / transferencia'] === money(transfer) && Number(preview.transferSales) === transfer,
-            `Nequi ${shown['Nequi / transferencia']} = ventas de hoy = caja (${money(preview.transferSales)})`);
+        check(shown['Nequi / Transferencia'] === money(transfer) && Number(preview.transferSales) === transfer,
+            `Nequi ${shown['Nequi / Transferencia']} = ventas de hoy = caja (${money(preview.transferSales)})`);
         check(shown['Domicilios']?.startsWith(`${deliveries.length}`) && Number(preview.deliveryCount) === deliveries.length
             && shown['Domicilios'].includes(money(preview.deliveryFees)), `domicilios: ${shown['Domicilios']}`);
         check(cash + transfer === Number(preview.totalSales) && await visible(admin.locator('.inv-card', { hasText: 'Vendido hoy' }).getByText(money(preview.totalSales))),

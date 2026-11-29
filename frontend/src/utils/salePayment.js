@@ -23,7 +23,7 @@ export const PARTNERS = ["Lorena", "Luz Mery", "Joskin", "Luisfer"];
 
 const PAYMENT_LABELS = {
   CASH: "Efectivo",
-  TRANSFER: "Nequi / transferencia",
+  TRANSFER: "Nequi / Transferencia",
   MIXED: "Mixto",
 };
 

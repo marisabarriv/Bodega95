@@ -63,7 +63,7 @@ function SalesBreakdown({ sales, title, dateOf }) {
           <dd>{money(cash)}</dd>
         </div>
         <div>
-          <dt>Nequi / transferencia</dt>
+          <dt>Nequi / Transferencia</dt>
           <dd>{money(transfer)}</dd>
         </div>
         <div>

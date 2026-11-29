@@ -56,8 +56,6 @@
     border-color: var(--b95-accent);
 
     background: var(--b95-soft);
-
-    box-shadow: inset 0 4px 0 var(--b95-gold);
 }
 
 .cash-section {
@@ -221,6 +219,30 @@
     align-self: flex-start;
 
     min-width: 200px;
+
+    /* Fuera de .product-form-actions no recibe el tamaño de los botones
+       del formulario: sin esto se ve aplastado. */
+    height: 48px;
+
+    padding: 0 24px;
+
+    border: 1px solid var(--b95-accent);
+
+    border-radius: 9px;
+
+    font-family: inherit;
+
+    font-size: 16px;
+
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .cash-close-button {
+        align-self: stretch;
+    }
 }
 
 .cash-closed {

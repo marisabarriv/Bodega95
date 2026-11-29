@@ -160,8 +160,7 @@ body,
     color: #ffffff;
     font-weight: 700;
 
-    /* Realce dorado a la izquierda de la sección abierta */
-    box-shadow: inset 5px 0 0 var(--b95-gold);
+    box-shadow: none;
 }
 
 /* "95" del nombre en dorado */
@@ -197,6 +196,7 @@ body,
 .modal-overlay > .modal-content .modal-actions button:last-child:hover {
     background: var(--b95-accent-hover);
     border-color: var(--b95-accent-hover);
+    color: var(--b95-on-accent);
 }
 
 /* ---------- Pestañas de categoría (Nueva venta) ---------- */
@@ -220,8 +220,8 @@ body,
     background: var(--b95-soft);
 }
 
-/* ---------- Barra inferior (celular): realce dorado ---------- */
+/* ---------- Barra inferior (celular): botones planos ---------- */
 
 .bottom-nav-item.active {
-    box-shadow: inset 0 3px 0 var(--b95-gold);
+    box-shadow: none;
 }

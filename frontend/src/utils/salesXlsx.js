@@ -355,7 +355,7 @@ export function salesToXlsx(sales, dateOf, periodText) {
     rows: [
       header("Medio de pago", "Valor"),
       [text("Efectivo"), money(summary.payments.cash)],
-      [text("Nequi / transferencia"), money(summary.payments.transfer)],
+      [text("Nequi / Transferencia"), money(summary.payments.transfer)],
       [],
       [text("Domicilios", S_TITLE)],
       [text("Cantidad"), int(summary.deliveries.count)],
@@ -364,7 +364,7 @@ export function salesToXlsx(sales, dateOf, periodText) {
     widths: [24, 16],
     chart: {
       title: `Efectivo y Nequi · ${periodText}`,
-      labels: ["Efectivo", "Nequi / transferencia"],
+      labels: ["Efectivo", "Nequi / Transferencia"],
       values: [summary.payments.cash, summary.payments.transfer],
       valueHeader: "Valor",
       moneyFormat: true,

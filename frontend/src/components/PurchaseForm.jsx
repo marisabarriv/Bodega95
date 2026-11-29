@@ -56,7 +56,7 @@ const emptyLine = () => ({
 
 const PURCHASE_PAYMENTS = [
     ["CASH", "Efectivo"],
-    ["TRANSFER", "Nequi / transferencia"],
+    ["TRANSFER", "Nequi / Transferencia"],
     ["MIXED", "Mixto"],
 ];
 

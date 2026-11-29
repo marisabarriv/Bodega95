@@ -124,7 +124,7 @@ Esos gastos se restan del efectivo que debe haber al cerrar. Después del cierre
 
 ### Cierre del día (por ahora, solo socios)
 
-Arriba se ven las ventas del día: **Total vendido**, **Efectivo**, **Nequi / transferencia**, **Domicilios** y **Gastos de caja**.
+Arriba se ven las ventas del día: **Total vendido**, **Efectivo**, **Nequi / Transferencia**, **Domicilios** y **Gastos de caja**.
 
 1. Cuenta billetes y monedas y escribe el **Efectivo contado en la caja**.
 2. **Se deja en la caja para mañana:** cuánto queda en la caja después de cerrar. Si se deja todo, déjalo vacío. Si un socio saca plata, escribe lo que queda: la diferencia queda registrada como **retirado**.

@@ -700,7 +700,7 @@ body {
 
 
 .production-form-actions button:active {
-    transform: translateY(1px);
+    transform: none;
 }
 
 
@@ -1048,7 +1048,7 @@ body {
 
 
 .product-form-actions button:active {
-    transform: translateY(1px);
+    transform: none;
 }
 
 
@@ -1481,8 +1481,7 @@ body {
     border: 1px solid #e2e2e2;
     border-radius: 12px;
     background: #ffffff;
-    box-shadow:
-        0 2px 8px rgba(0, 0, 0, 0.04);
+    box-shadow: none;
     transition:
         transform 0.15s ease,
         box-shadow 0.15s ease,
@@ -1490,10 +1489,9 @@ body {
 }
 
 .product-card:hover {
-    transform: translateY(-2px);
+    transform: none;
     border-color: #d0d0d0;
-    box-shadow:
-        0 5px 15px rgba(0, 0, 0, 0.08);
+    box-shadow: none;
 }
 
 .product-card h3 {
@@ -1532,7 +1530,7 @@ body {
 }
 
 .product-card button:active {
-    transform: translateY(1px);
+    transform: none;
 }
 
 /* =========================================
@@ -1678,7 +1676,7 @@ body {
 }
 
 .checkout-button:active:not(:disabled) {
-    transform: translateY(1px);
+    transform: none;
 }
 
 .checkout-button:disabled {
@@ -1748,7 +1746,7 @@ body {
 }
 
 .modal-actions button:active {
-    transform: translateY(1px);
+    transform: none;
 }
 
 /* =========================================
@@ -1952,7 +1950,7 @@ body {
 }
 
 .cart-item > div:nth-child(2) button:active {
-    transform: scale(0.94);
+    transform: none;
 }
 
 .cart-item > div:nth-child(2) span {
@@ -2001,7 +1999,7 @@ body {
 }
 
 .cart-remove-button:active {
-    transform: translateY(1px);
+    transform: none;
 }
 
 
@@ -2242,7 +2240,7 @@ body {
 }
 
 .modal-overlay > .modal-content .modal-actions button:active {
-    transform: translateY(1px);
+    transform: none;
 }
 
 
@@ -2405,7 +2403,7 @@ body {
 }
 
 .product-tab:active {
-    transform: translateY(1px);
+    transform: none;
 }
 
 /* =========================================================
@@ -2483,7 +2481,7 @@ body {
 }
 
 .products-page-header button:active {
-    transform: translateY(1px);
+    transform: none;
 }
 
 /* =========================================================
@@ -2530,7 +2528,7 @@ body {
     box-shadow:
         0 5px 14px rgba(0, 0, 0, 0.07);
 
-    transform: translateY(-1px);
+    transform: none;
 }
 
 .product-row > div {

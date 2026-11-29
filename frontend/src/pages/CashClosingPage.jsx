@@ -379,7 +379,7 @@ function CashClosingPage() {
                         <strong>{money(preview.cashSales)}</strong>
                     </div>
                     <div className="cash-card">
-                        <span>Nequi / transferencia</span>
+                        <span>Nequi / Transferencia</span>
                         <strong>{money(preview.transferSales)}</strong>
                     </div>
                     <div className="cash-card">
