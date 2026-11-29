@@ -2,6 +2,16 @@
 
 Cambios importantes de Bodega 95, del más reciente al más antiguo. Formato basado en [Keep a Changelog](https://keepachangelog.com/es-ES/1.1.0/). La versión instalada se ve en *Mi perfil* y en `/actuator/info`.
 
+## [Bodega 95] — después de la adaptación (noviembre de 2026)
+
+- **Colores del volante:** rojo #A22F28, dorado #F4BA43, café #462D1F, crema y beige; títulos en café; encabezado rojo con línea dorada al entrar; íconos de la app con la misma gama.
+- **Descargar en Excel** ahora baja un `.xlsx` con gráficas de barras ya hechas: lo más vendido, por hora, por día y por medio de pago, más el detalle con filtros. Se arma en el navegador, sin librerías nuevas.
+- **Tableros conectados (preparado):** vistas `reporte_ventas`, `reporte_ventas_resumen` y `reporte_cierres` (V27) y script del usuario de solo lectura `reportes` (`deploy/reportes/`). Guía: `docs/16-tableros.md`.
+- **Caja:** la base sale del cierre anterior; al cerrar se anota cuánto se deja para mañana y queda registrado lo retirado (V26). Por ahora el cierre es solo para socios.
+- **Vencen pronto** muestra las unidades que quedan del lote (se vende primero lo más viejo).
+- **Vender en el celular:** las categorías bajan de línea y solo aparecen las que tienen productos.
+- README y manual de usuario para Bodega 95.
+
 ## [Bodega 95] — adaptación (noviembre de 2026)
 
 Adaptación del sistema para el negocio de comidas y bebidas, según `Especificacion_sistema_Bodega_95.pdf` (cambios A–J). El pago y el cierre de caja siguen el modelo de InventarioVentasApp (efectivo / transferencia / mixto).

@@ -66,7 +66,10 @@ function LoginPage() {
     <div className="app-container">
       <div className="auth-container">
         <div className="auth-card">
-          <h1 className="auth-title">Bodega 95</h1>
+          <h1 className="auth-title">
+            Bodega 95
+            <span className="auth-tagline">Tinto, empanadas y bebidas</span>
+          </h1>
 
           <h2>Iniciar sesión</h2>
 

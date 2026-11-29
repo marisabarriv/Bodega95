@@ -14,8 +14,8 @@
     border: none;
     border-radius: 10px;
 
-    background: var(--b95-soft, #f7ebcf);
-    color: var(--b95-sidebar, #5a3420);
+    background: var(--b95-soft, #f5eacc);
+    color: var(--b95-sidebar, #462d1f);
 
     font-family: inherit;
     font-size: 17px;

@@ -20,7 +20,7 @@ import "../styles/custom-orders.css";
 import TourButton from "../components/TourButton";
 import SalesBreakdown from "../components/SalesBreakdown";
 import { paymentLabel, paymentParts, saleTypeLabel } from "../utils/salePayment";
-import { downloadCsv, salesToCsv } from "../utils/salesCsv";
+import { downloadXlsx, salesToXlsx } from "../utils/salesXlsx";
 
 const HOUR_MS = 60 * 60 * 1000;
 
@@ -201,11 +201,22 @@ function SalesPage() {
         ? "Desglose de la última hora"
         : onlyToday && includesToday ? "Desglose de hoy" : "Desglose del periodo";
 
+    // Excel con los datos que se están viendo y sus gráficas de barras.
     const handleDownload = () => {
+        const periodText = lastHour
+            ? `última hora del ${formatDay(period.to)}`
+            : onlyToday && includesToday
+                ? formatDay(period.to)
+                : period.from === period.to
+                    ? formatDay(period.from)
+                    : `${formatDay(period.from)} al ${formatDay(period.to)}`;
         const suffix = lastHour
             ? `${period.to}_ultima_hora`
             : onlyToday && includesToday ? period.to : `${period.from}_a_${period.to}`;
-        downloadCsv(salesToCsv(visibleSales, saleDate), `ventas_bodega95_${suffix}.csv`);
+        downloadXlsx(
+            salesToXlsx(visibleSales, saleDate, periodText),
+            `ventas_bodega95_${suffix}.xlsx`,
+        );
     };
 
     const choosePeriod = (next, { onlyLastHour = false } = {}) => {

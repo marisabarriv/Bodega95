@@ -6,15 +6,16 @@
    Los colores de ESTADO (verde = bien/pagado, ámbar = atención,
    rojo = agotado/error) no cambian con la paleta.
 
-   Paleta del volante de Bodega 95: rojo ladrillo, café oscuro,
-   dorado y crema. Contraste medido (WCAG):
-   - texto blanco sobre el rojo ladrillo #A8322A ≈ 6,7:1
-     (sobre el hover #8A2820 ≈ 8,7:1);
-   - texto blanco sobre el menú café #5A3420 ≈ 10,8:1;
-   - texto oscuro #1f1f1f sobre el fondo crema ≈ 15,8:1 y sobre
-     los recuadros suaves ≈ 13,9:1;
-   - el dorado #F4B942 solo se usa como realce sobre el café
-     (≈ 6:1); nunca con texto blanco encima.
+   Paleta tomada del volante de Bodega 95 («¡Gran apertura!»):
+   rojo ladrillo #A22F28, dorado #F4BA43, café oscuro #462D1F,
+   crema #FFFAEE y beige de las tarjetas #F5EACC. Títulos en café,
+   como en el volante. Contraste medido (WCAG):
+   - texto blanco sobre el rojo ≈ 7,1:1 (sobre el hover ≈ 9,2:1);
+   - texto blanco sobre el café oscuro ≈ 12,7:1;
+   - dorado sobre el café oscuro ≈ 7,2:1; texto café oscuro sobre
+     el dorado ≈ 8,8:1 (nunca texto blanco sobre el dorado);
+   - títulos café #462C15 sobre crema ≈ 12,4:1 y sobre beige ≈ 10,7:1;
+   - texto #2E220D sobre crema ≈ 14,9:1; texto suave #5C4A3A ≈ 8:1.
    Los estados llevan siempre ícono + palabra para no confundirse
    con el color principal.
    ========================================================= */
@@ -23,29 +24,71 @@
     /* Fondo de las páginas y tarjetas */
     --b95-bg: #fffaee;
     --b95-surface: #ffffff;
-    --b95-soft: #f7ebcf;          /* recuadros suaves (totales, resúmenes) */
+    --b95-soft: #f5eacc;          /* recuadros suaves (como las tarjetas del volante) */
 
-    /* Menú lateral */
-    --b95-sidebar: #5a3420;
-    --b95-sidebar-brand: #4a2a18;
+    /* Menú lateral y barra inferior (café del pie del volante) */
+    --b95-sidebar: #462d1f;
+    --b95-sidebar-brand: #3a2418;
     --b95-sidebar-hover: rgba(255, 255, 255, 0.14);
     --b95-sidebar-active: rgba(255, 255, 255, 0.24);
 
     /* Color principal: botones principales, pestañas y filtros activos */
-    --b95-accent: #a8322a;
-    --b95-accent-hover: #8a2820;
+    --b95-accent: #a22f28;
+    --b95-accent-hover: #84261f;
     --b95-on-accent: #ffffff;
 
     /* Dorado de realce (marca, sección activa del menú) */
-    --b95-gold: #f4b942;
+    --b95-gold: #f4ba43;
+    --b95-on-gold: #332100;
 
     /* Bordes */
     --b95-line: #e8d8b8;
-    --b95-line-soft: #f1e6cc;
+    --b95-line-soft: #f2e9cf;
 
     /* Texto */
-    --b95-text: #1f1f1f;
-    --b95-text-muted: #3d3d3d;
+    --b95-heading: #462c15;
+    --b95-text: #2e220d;
+    --b95-text-muted: #5c4a3a;
+}
+
+/* Títulos de las páginas en café, como en el volante. */
+.app-content h1,
+.app-content h2,
+.app-content h3,
+.modal-content h2 {
+    color: var(--b95-heading);
+}
+
+/* ---------- Inicio de sesión y crear cuenta: encabezado del volante ---------- */
+
+.auth-card {
+    overflow: hidden;
+}
+
+.auth-card .auth-title {
+    margin: -34px -32px 26px;
+    padding: 26px 24px 22px;
+
+    border-bottom: 5px solid var(--b95-gold);
+
+    background: var(--b95-accent);
+    color: #ffffff;
+
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+}
+
+.auth-tagline {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #fff4dc;
+
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0;
 }
 
 

@@ -220,9 +220,17 @@ El empleado ve esta pantalla **solo para consultar**.
 
 ### El archivo de Excel
 
-- Es un archivo **.csv** que Excel abre directamente. Trae **una fila por producto vendido**: fecha, hora, n.° de venta, producto, categoría, cantidad, precio unitario, subtotal, total de la venta, medio de pago, efectivo, Nequi, tipo de venta, bodega, domicilio y vendedor.
-- **No trae gráficas** y **no se actualiza solo**: es una foto de las ventas del periodo elegido en el momento de descargarlo. Para tener datos nuevos, se descarga otra vez.
-- Para gráficas, pega los datos en una plantilla de Excel que ya tenga las gráficas armadas.
+**Descargar en Excel** baja un archivo `.xlsx` con las ventas que se están viendo (el periodo elegido) y **las gráficas de barras ya hechas**:
+
+| Hoja | Qué tiene |
+| --- | --- |
+| **Más vendidos** | Unidades y total por producto, del que más se vende al que menos, con su gráfica (los 15 primeros) |
+| **Por hora** | Total y número de ventas de cada hora, de 7 a. m. a 8 p. m.: se ve la hora pico |
+| **Por día** | Total de cada día del periodo |
+| **Por pago** | Efectivo y Nequi, y los domicilios (cantidad y cobrado) |
+| **Ventas** | Una fila por producto vendido (fecha, hora, n.° de venta, producto, categoría, cantidad, precios, medio de pago, efectivo, Nequi, tipo de venta, bodega, domicilio y vendedor), con filtros |
+
+Los datos son los del **momento de descargar**: para ver las ventas nuevas, se descarga otra vez. Cuando el sistema esté en la nube se puede tener además un tablero que se actualiza solo (`docs/16-tableros.md`).
 
 ---
 

@@ -22,7 +22,7 @@
  */
 
 // v3: íconos nuevos de Bodega 95 (la página sin conexión los usa).
-const OFFLINE_CACHE = "b95-offline-v3";
+const OFFLINE_CACHE = "b95-offline-v4";
 const SHELL_CACHE = "b95-shell-v2";
 const ASSETS_CACHE = "b95-assets-v1";
 const KEEP = [OFFLINE_CACHE, SHELL_CACHE, ASSETS_CACHE];

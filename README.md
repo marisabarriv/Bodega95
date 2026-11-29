@@ -2,6 +2,14 @@
 
 > Sistema de ventas, inventario, compras y caja de **Bodega 95**, un punto de venta de comidas y bebidas en Barranquilla (tinto, café con leche, combos de desayuno, empanadas, deditos de queso, buñuelos, pastelitos, gaseosas, jugos, agua y cerveza).
 
+<p align="center">
+  <a href="docs/14-manual-de-usuario.md"><b>📘 Manual de usuario</b></a>
+  &nbsp;·&nbsp;
+  <a href="CHANGELOG.md">Novedades</a>
+  &nbsp;·&nbsp;
+  <a href="#-inicio-rápido-local">Instalar en local</a>
+</p>
+
 > **Versión:** `v1.0.0-rc.1` · **Estado:** ✅ listo para el día de prueba (1 de diciembre de 2026) · 🔧 se usa en local; el kit de producción está listo.
 
 ---
@@ -24,7 +32,7 @@ Bodega 95 reemplaza los registros a mano del local por una app web sencilla que 
 | --- | --- |
 | **Vender** | Carrito con búsqueda, categorías y lector de códigos. Precio especial (útil para combos). Antes de confirmar: **Efectivo / Nequi / Mixto** y **Mesa / Para llevar / Domicilio** (con el número de la bodega). |
 | **Ventas sin conexión** | Si se va el internet, se sigue vendiendo: las ventas se guardan en el celular y se envían solas, una sola vez, con su medio de pago y tipo. |
-| **Ventas** (socios) | Reporte por periodo: Última hora, Hoy, 7 días, 30 días, 3 meses o fechas. Desglose por efectivo, Nequi y domicilios, ventas por hora (hora pico) y **Descargar en Excel**. |
+| **Ventas** (socios) | Reporte por periodo: Última hora, Hoy, 7 días, 30 días, 3 meses o fechas. Desglose por efectivo, Nequi y domicilios, ventas por hora (hora pico) y **Descargar en Excel**: un `.xlsx` con las gráficas de barras ya hechas (lo más vendido, por hora, por día y por medio de pago). |
 | **Caja** | Gastos pagados con la plata de la caja y **cierre diario**: la base sale sola del cierre anterior, se cuenta el efectivo, se compara con lo esperado (verde, amarillo o rojo) y se anota cuánto se deja para mañana. También compara lo recibido por Nequi. Por ahora solo los socios cierran; el empleado solo anota gastos. |
 | **Inventario** | Existencias, alertas de stock bajo, ajustes por conteo con motivo fijo (Dañado, Vencido, Consumo de socios o empleado, Error de conteo, Otro) e historial de movimientos. Aviso **Vencen pronto** con los lotes que vencen en 3 días. |
 | **Compras** (socios) | Proveedor, socio que pagó, medio de pago, compra **por paquete** (calcula el costo por unidad) y fecha de vencimiento por lote. Actualiza el costo del producto. |
@@ -115,13 +123,14 @@ Bodega95/
 │   │   ├── purchase/                Compras, paquetes y vencimientos
 │   │   └── production/  order/      Sin uso por ahora (order: fase 2, almuerzos)
 │   ├── src/main/resources/
-│   │   ├── db/migration/            Migraciones Flyway (V1 … V26)
+│   │   ├── db/migration/            Migraciones Flyway (V1 … V27)
 │   │   └── application*.yml
 │   └── src/test/                    Pruebas automáticas
 ├── frontend/                        React + Vite
 │   ├── public/                      Íconos, manifiesto de la app, página sin conexión
 │   └── src/  (pages, components, services, styles, utils, tutorials)
 ├── deploy/                          Kit de producción (Docker Compose, Caddy, scripts)
+│   └── reportes/                    Usuario de solo lectura para tableros
 ├── scripts/                         Copias de seguridad y prueba de carga
 ├── database/exports/                Esquema de referencia
 ├── docs/                            Documentación (ver abajo)
@@ -133,6 +142,7 @@ Bodega95/
 ## 📄 Documentación
 
 - **Manual de usuario** para socios y empleado: [`docs/14-manual-de-usuario.md`](docs/14-manual-de-usuario.md).
+- **Tableros de ventas** (Excel con gráficas y tablero conectado con Looker Studio): [`docs/16-tableros.md`](docs/16-tableros.md).
 - Historial de cambios: [`CHANGELOG.md`](CHANGELOG.md).
 - Instalación y producción: `docs/06-despliegue.md` y `docs/13-produccion.md`.
 - Copias de seguridad: `docs/09-copias-de-seguridad.md`.
@@ -168,7 +178,8 @@ Los documentos de requisitos, reglas, arquitectura, modelo de datos, certificaci
 - Cargar los productos reales desde la app (Productos → Crear producto), con su stock mínimo.
 - Decidir si el empleado vuelve a hacer el cierre de caja, y si sería «a ciegas» (sin ver el efectivo esperado).
 - Adaptar los ensayos punta a punta (`frontend/e2e/`) y los documentos técnicos de `docs/`.
-- **Después:** gastos y cruce de cuentas entre socios; pedidos de almuerzo (fase 2); tablero en Looker Studio o Excel conectado cuando el sistema esté en la nube.
+- **Después:** gastos y cruce de cuentas entre socios; pedidos de almuerzo (fase 2).
+- Tablero que se actualiza solo (Looker Studio o Excel conectado): las vistas de reporte y el usuario de solo lectura ya están listos; falta tener el sistema en la nube (`docs/16-tableros.md`).
 - Elegir servidor y dominio para producción (`docs/13-produccion.md`).
 
 ---
