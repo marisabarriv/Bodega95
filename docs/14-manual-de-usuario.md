@@ -1,6 +1,6 @@
 # Manual de usuario — Bodega 95
 
-Guía para **vendedores** y **administradores**. Las imágenes son de la app real, tomadas por el ensayo automático de aceptación (`frontend/e2e/acceptance.e2e.cjs`). En el celular se ve como en las imágenes angostas; en el computador, como en las anchas.
+Guía para los **socios** (administradores) y el **empleado** (vendedor). En el celular las secciones están en la barra de abajo; en el computador, en el menú de la izquierda.
 
 ---
 
@@ -9,15 +9,14 @@ Guía para **vendedores** y **administradores**. Las imágenes son de la app rea
 - [1. Antes de empezar](#1-antes-de-empezar)
 - [2. Vender](#2-vender)
 - [3. Vender sin conexión](#3-vender-sin-conexión)
-- [4. Mantas personalizadas](#4-mantas-personalizadas)
+- [4. Caja](#4-caja)
 - [5. Inventario](#5-inventario)
-- [6. Producción](#6-producción)
-- [7. Mi perfil](#7-mi-perfil)
-- [8. Productos (administrador)](#8-productos-administrador)
-- [9. Historial de ventas (administrador)](#9-historial-de-ventas-administrador)
-- [10. Compras (administrador)](#10-compras-administrador)
-- [11. Usuarios (administrador)](#11-usuarios-administrador)
-- [12. Mensajes y qué hacer](#12-mensajes-y-qué-hacer)
+- [6. Mi perfil](#6-mi-perfil)
+- [7. Productos (socios)](#7-productos-socios)
+- [8. Ventas (socios)](#8-ventas-socios)
+- [9. Compras (socios)](#9-compras-socios)
+- [10. Usuarios (socios)](#10-usuarios-socios)
+- [11. Mensajes y qué hacer](#11-mensajes-y-qué-hacer)
 
 ---
 
@@ -25,78 +24,67 @@ Guía para **vendedores** y **administradores**. Las imágenes son de la app rea
 
 ### Qué puede hacer cada uno
 
-| | Vendedor | Administrador |
+| | Empleado | Socio |
 | --- | :---: | :---: |
 | Vender (también sin conexión) | ✔ | ✔ |
-| Mantas personalizadas: registrar y cobrar abonos | ✔ | ✔ |
-| Ver inventario y su historial | ✔ | ✔ |
-| Ajustar inventario por conteo (con motivo) | ✔ | ✔ |
-| Registrar producción | ✔ | ✔ |
+| Ver inventario, su historial y lo que vence pronto | ✔ | ✔ |
+| Ajustar inventario por conteo, con motivo | ✔ | ✔ |
 | Consultar productos y precios | ✔ | ✔ |
-| Crear, editar o desactivar productos | | ✔ |
-| Ver el historial de ventas con montos | | ✔ |
+| Anotar gastos pagados con la plata de la caja (hoy) | ✔ | ✔ |
+| Cierre de caja e historial de cierres | | ✔ |
+| Ver las ventas con montos y descargarlas en Excel | | ✔ |
 | Registrar compras | | ✔ |
+| Crear, editar o desactivar productos | | ✔ |
 | Crear usuarios, activar cuentas y restablecer contraseñas | | ✔ |
 
-Si un vendedor abre una sección de administrador, ve **"Sección restringida"**. El servidor también lo impide, aunque alguien intente entrar por otro camino.
+Si el empleado abre una sección de socios, ve **"Sección restringida"**. El servidor también lo impide, aunque alguien intente entrar por otro camino.
 
 ### Entrar
 
-<img src="manual/01-iniciar-sesion.webp" alt="Pantalla de inicio de sesión" width="280">
-
 1. Escribe tu **usuario o tu teléfono** y tu **contraseña** (de 4 a 12 caracteres).
 2. Pulsa **Iniciar sesión**. La sesión dura **12 horas**: toda la jornada.
-3. **¿Primera vez?** Pulsa *Crear cuenta*. La cuenta queda **esperando aprobación** hasta que un administrador la active.
+3. **¿Primera vez?** Pulsa *Crear cuenta*. La cuenta queda **esperando aprobación** hasta que un socio la active.
 
-> Si escribes mal la contraseña **5 veces**, no podrás volver a intentarlo durante **15 minutos**. Así se frena a quien intente adivinarla. Si tienes prisa, pide a un administrador que te restablezca la contraseña: podrás entrar de inmediato.
+> Si escribes mal la contraseña **5 veces**, no podrás volver a intentarlo durante **15 minutos**. Si tienes prisa, pide a un socio que te restablezca la contraseña: podrás entrar de inmediato.
 
 ### Instalar la app en el celular
 
-Pulsa **Instalar app** (en el computador, abajo en el menú; en el celular, en **Más**). Queda como un ícono más del celular, abre a pantalla completa y **funciona sin internet** para vender.
+Pulsa **Instalar app** (en el computador, abajo en el menú; en el celular, en **Más**). Queda como un ícono más del celular con el logo de Bodega 95, abre a pantalla completa y **funciona sin internet** para vender.
 
 ### El menú en el celular
 
-<img src="manual/02-menu-celular.webp" alt="Barra inferior y panel Más en el celular" width="280">
-
-En el celular las secciones están en la **barra de abajo**: *Vender*, *Personalizadas*, *Inventario* y *Producción* (el administrador ve *Ventas* en lugar de Producción). Pulsa **Más** para ver el resto (Productos, Mi perfil y, si eres administrador, Compras, Producción y Usuarios), **Instalar app** y **Cerrar sesión**.
+En la **barra de abajo** están *Vender*, *Caja*, *Inventario* y, en el cuarto lugar, *Ventas* (socios) o *Productos* (empleado). **Más** abre el resto (Productos, Compras, Usuarios y Mi perfil, según el rol), **Instalar app** y **Cerrar sesión**.
 
 Los datos se **actualizan solos** cada minuto y al volver a la app. No hace falta recargar.
 
 ### Ayuda en cada sección
 
-Junto al título de cada sección está el botón **¿Cómo se usa?**. Abre un recorrido corto que señala en la pantalla, paso a paso, qué hacer y para qué sirve cada parte:
-
-- **Siguiente** pasa al paso que sigue; en el último dice **Terminar**.
-- **Cancelar** (o la tecla Esc) cierra la ayuda en cualquier momento.
-
-Cada persona ve solo los pasos de lo que puede hacer con su rol. La ayuda también funciona sin conexión.
+Junto al título de cada sección está el botón **¿Cómo se usa?**. Abre un recorrido corto que señala, paso a paso, qué hacer. **Siguiente** avanza y **Cancelar** (o Esc) cierra. Cada persona ve solo los pasos de lo que puede hacer con su rol, y funciona sin conexión.
 
 ---
 
 ## 2. Vender
 
-<img src="manual/03-nueva-venta.webp" alt="Nueva venta" width="280"> <img src="manual/04-precio-especial.webp" alt="Precio especial" width="280"> <img src="manual/05-confirmar-venta.webp" alt="Confirmar venta" width="280">
-
-1. En **Nueva venta**, elige la pestaña (**Manta** o **Tela**) o busca el producto por nombre o código. Con lector de códigos, escanea: el producto entra solo al carrito. En el celular puedes pulsar **Escanear con cámara**.
+1. En **Nueva venta**, elige la categoría (**Café**, **Comida**, **Bebidas**, **Cerveza**…) o busca el producto por nombre o código. Con lector de códigos, escanea: el producto entra solo al carrito. En el celular puedes pulsar **Escanear con cámara**. Solo aparecen las categorías que tienen productos.
 2. Pulsa **Agregar**. En el carrito:
-   - **− / +** cambian la cantidad de mantas.
-   - En las **telas** escribes los **metros**. Se aceptan decimales, por ejemplo 2,5.
-   - **Quitar** saca el producto del carrito.
-3. **Precio especial** (por ejemplo, $80.000 → $70.000):
-   1. Pulsa **Cambiar precio** y escribe el precio para esta venta.
-   2. La app muestra el descuento: *"12,5 % · ahorra $10.000 por unidad"*.
-   3. Pulsa **Aplicar**.
+   - **− / +** cambian la cantidad.
+   - **Quitar** saca el producto.
+3. **Precio especial** (por ejemplo, un combo): pulsa **Cambiar precio**, escribe el precio para esta venta y pulsa **Aplicar**. La app muestra el descuento. El precio del producto **no cambia**: solo esta venta.
+4. Pulsa **Finalizar venta**. Antes de confirmar elige:
+   - **¿Cómo paga?**
+     - **Efectivo** (viene marcado). Si quieres, escribe **"Paga con"** y la app te dice el **cambio**.
+     - **Nequi**.
+     - **Mixto**: escribe **cuánto paga en efectivo** y la app calcula lo que va por Nequi.
+   - **¿Dónde se entrega?**
+     - **Mesa** (viene marcado), **Para llevar** o **Domicilio**.
+     - En **Domicilio** escribe la **Bodega n.°** (por ejemplo, 37). Se suman **$1.000** de domicilio al total. Sin la bodega, la venta no se guarda.
+5. Revisa el **Total a cobrar** y pulsa **Confirmar venta**. Aparece *"La venta se guardó correctamente."*, el inventario baja y la venta queda a tu nombre con la hora.
 
-   El precio del producto **no cambia**: solo esta venta. **Usar precio normal** lo deshace.
-4. Pulsa **Finalizar venta**, revisa el resumen y pulsa **Confirmar venta**. Aparece *"La venta se guardó correctamente."*, el inventario baja y la venta queda a tu nombre.
+**Ejemplo:** 2 empanadas ($2.500) + 1 tinto ($1.500), en mesa y en efectivo = **$6.500**.
 
-<img src="manual/06-venta-tela.webp" alt="Venta de tela por metros" width="280">
-
-Las ventas **no se pueden editar ni borrar** después de registrarse, para que el historial sea confiable. Si te equivocaste, avisa a un administrador para que ajuste el inventario con el motivo.
+Las ventas **no se pueden editar ni borrar** después de registrarse. Si te equivocaste, avisa a un socio para que ajuste el inventario con el motivo.
 
 ### Si no hay existencias
-
-<img src="manual/07-sin-existencias.webp" alt="Producto agotado" width="280">
 
 - Un producto sin existencias aparece como **Agotado** y no se puede agregar.
 - Si otra persona vendió la última unidad mientras tenías el carrito abierto, al confirmar aparece *"No hay suficiente inventario de … Disponible: 0"*. La venta **no** se registra, el inventario **nunca** queda negativo y el carrito se conserva para que lo corrijas.
@@ -105,182 +93,179 @@ Las ventas **no se pueden editar ni borrar** después de registrarse, para que e
 
 ## 3. Vender sin conexión
 
-<img src="manual/08-venta-sin-conexion.webp" alt="Ventas guardadas sin conexión" width="280">
-
 Si se va el internet (o el servidor no responde), **sigue vendiendo igual**:
 
 1. Arriba aparece *"Vendiendo sin conexión"*, con los precios y las existencias de la última vez que hubo conexión.
-2. Al confirmar, la app dice *"No hay conexión con el servidor: la venta quedó guardada en este dispositivo"*.
+2. Elige el pago y el tipo de venta como siempre. Al confirmar, la app dice *"No hay conexión con el servidor: la venta quedó guardada en este dispositivo"*.
 3. La venta aparece en **"Ventas guardadas sin conexión"** como *Pendiente de envío*.
-4. Cuando vuelve la conexión **se envía sola**:
-   - con la **hora real** en que la hiciste;
-   - a **tu nombre**;
-   - **una sola vez**, aunque el internet se corte en mitad del envío.
-5. En el historial del administrador queda marcada **"Hecha sin conexión"**.
+4. Cuando vuelve la conexión **se envía sola**: con la **hora real** de la venta, a **tu nombre**, con su **medio de pago y tipo de venta**, y **una sola vez**, aunque el internet se corte en mitad del envío.
 
 **Importante:**
 
 - **No cierres sesión ni borres los datos del navegador** mientras haya ventas en esa lista. Si intentas cerrar sesión con ventas pendientes, la app te avisa.
-- Si al enviarla el servidor la **rechaza** (por ejemplo, porque mientras tanto se agotó el producto), queda marcada con el motivo:
-  - **Reintentar** la vuelve a enviar, después de que un administrador ajuste el inventario;
+- Si el servidor **rechaza** una venta al enviarla (por ejemplo, porque se agotó el producto), queda marcada con el motivo:
+  - **Reintentar** la vuelve a enviar, después de que un socio ajuste el inventario.
   - **Descartar** la elimina, y entonces **no** queda registrada.
-- Sin conexión solo se puede **vender**. Compras, producción, ajustes y personalizadas necesitan conexión.
+- Sin conexión solo se puede **vender**. Caja, compras y ajustes necesitan conexión.
 
 ---
 
-## 4. Mantas personalizadas
+## 4. Caja
 
-Encargos de clientes con diseño propio, que se pagan en abonos.
+### Gastos de caja (empleado y socios)
 
-<img src="manual/09-personalizada-nueva.webp" alt="Nueva personalizada" width="280"> <img src="manual/10-personalizada-saldo.webp" alt="Personalizada con saldo" width="280">
+Cuando se paga algo con la plata de la caja (hielo, transporte, bolsas…):
 
-1. **+ Nueva personalizada**. Completa:
-   - el nombre de la manta;
-   - el cliente (opcional);
-   - la **tela usada y los metros**, que se descuentan del inventario de tela;
-   - el **valor** y el **abono** que paga ahora. Si paga todo de una vez, marca *"El cliente la paga completa ahora"*.
-2. Pulsa **Registrar personalizada**. Aparece, por ejemplo, *"… registrada con abono de $50.000. Saldo pendiente: $100.000."*
+1. Entra a **Caja**.
+2. En *Gastos pagados con la plata de la caja*, escribe **en qué se gastó** y el **valor**.
+3. Pulsa **Anotar gasto**. Queda en la lista del día con la hora y quién lo anotó.
 
-<img src="manual/11-registrar-pago.webp" alt="Registrar pago" width="280"> <img src="manual/12-personalizada-pagada.webp" alt="Personalizada pagada" width="280">
+Esos gastos se restan del efectivo que debe haber al cerrar. Después del cierre del día ya no se pueden anotar más gastos de ese día.
 
-3. Cuando el cliente vuelve a pagar: **Registrar pago** en esa manta. La app propone el saldo completo; cámbialo si paga solo una parte. Un pago no puede superar el saldo.
-4. Al completar el pago queda **Pagada**. *Ver detalle* muestra todos los pagos con fecha y quién los recibió.
+### Cierre del día (por ahora, solo socios)
 
-La manta personalizada se entrega al cliente: **no** suma al inventario de mantas.
+Arriba se ven las ventas del día: **Total vendido**, **Efectivo**, **Nequi / transferencia**, **Domicilios** y **Gastos de caja**.
+
+1. Cuenta billetes y monedas y escribe el **Efectivo contado en la caja**.
+2. **Se deja en la caja para mañana:** cuánto queda en la caja después de cerrar. Si se deja todo, déjalo vacío. Si un socio saca plata, escribe lo que queda: la diferencia queda registrada como **retirado**.
+3. **Recibido por Nequi** (opcional): lo que muestra la app de Nequi del día, para compararlo con lo que dice el sistema.
+4. Revisa el cálculo:
+
+   | | |
+   | --- | --- |
+   | Base (lo que se dejó en la caja al cerrar el día anterior) | $200.000 |
+   | + Ventas en efectivo | $85.000 |
+   | − Gastos de caja | $3.000 |
+   | **Efectivo esperado** | **$282.000** |
+
+   La diferencia se ve en **verde** (cuadra), **amarillo** (sobra plata) o **rojo** (falta plata).
+5. Pulsa **Cerrar caja** y luego **Guardar cierre**.
+
+**La base no se escribe:** sale sola de lo que se dejó en la caja en el cierre anterior. Solo en el **primer cierre de todos** aparece el campo *Base con la que abrió la caja*. Si hubo días sin cierre, la app avisa para que revisen la base.
+
+**Reglas:** se hace **un solo cierre por día**, y un cierre guardado **no se cambia ni se borra**. Si después del cierre se registran más ventas de ese día (por ejemplo, ventas sin conexión que llegaron tarde), la app lo avisa en el cierre.
+
+### Historial de cierres (socios)
+
+Abajo en **Caja** están los cierres por fechas, con lo vendido, el efectivo esperado y el contado, la diferencia y quién cerró. Al tocar uno se abre ese día. Arriba, en **Día**, se puede ver cualquier día anterior.
 
 ---
 
 ## 5. Inventario
 
-<img src="manual/20-inventario.webp" alt="Inventario" width="720">
-
 Cada producto aparece con sus existencias y un estado: **Suficiente**, **Stock bajo** (en el mínimo o por debajo) o **Agotado**. Las tarjetas de arriba filtran por estado.
 
-### Ajustar por conteo físico
+### Vencen pronto
 
-Cuando cuentes y el número no coincida:
+Si se registraron compras con fecha de vencimiento, arriba aparece el recuadro **"Vencen pronto"** con los lotes que vencen en los próximos **3 días** o que vencieron hace poco. Ayuda para la visita sanitaria.
+
+El aviso muestra **cuántas unidades quedan de ese lote**, no el total del producto. Por ejemplo, si llegaron 2 DeTodito que vencen el miércoles y después 8 más que vencen el próximo mes, dice *"Vence el miércoles · quedan unas 2 und de ese lote (de 10 en total)"*.
+
+Es un cálculo: el sistema no sabe de qué lote salió cada venta, así que supone que **se vende primero lo más viejo**. Si se venden 3, asume que se fueron las 2 viejas y el aviso desaparece. Por eso conviene poner adelante en el estante lo que vence primero. Lo que se venza se registra como pérdida (abajo).
+
+### Ajustes y pérdidas
+
+Cuando cuentes y el número no coincida, o algo se dañe o se venza:
 
 1. Pulsa **Ajustar** en el producto.
-2. Escribe **cuántas hay realmente** y el **motivo** (obligatorio). Por ejemplo: *"Conteo semanal"* o *"Manta dañada"*.
-3. Antes de guardar, la app explica qué hará: *"Se registrará una entrada de 2 unidades. El inventario quedará en 12."*
-4. Pulsa **Guardar ajuste**. El motivo y tu usuario quedan en el historial.
-
-<img src="manual/21-ajuste-guardado.webp" alt="Ajuste guardado" width="720">
+2. Escribe **cuántas hay realmente**.
+3. Elige el **motivo**: **Dañado**, **Vencido**, **Consumo de socios o empleado**, **Error de conteo** u **Otro**. Puedes agregar un **detalle** (con *Otro* es obligatorio).
+4. La app explica qué hará: *"Se registrará una salida de 2 unidades. El inventario quedará en 8."*
+5. Pulsa **Guardar ajuste**. El motivo (por ejemplo, *"Vencido – lote de la semana pasada"*) y tu usuario quedan en el historial.
 
 ### Historial de movimientos
 
-<img src="manual/22-historial-movimientos.webp" alt="Historial de movimientos con filtros" width="720">
-
-Cada entrada (+) y salida (−) queda con su origen (venta, compra, producción, personalizada o ajuste), la fecha y quién la registró. Puedes filtrar por producto, tipo, origen, usuario y fechas.
-
-- **Sin fechas, se muestran los últimos 30 días.** Puedes consultar hasta 3 meses de una vez; para periodos más largos, consulta por partes.
-- Las listas largas se muestran de a 100: al final está **"Ver más"**.
+Cada entrada (+) y salida (−) queda con su origen (venta, compra o ajuste), la fecha y quién la registró. Se puede filtrar por producto, tipo, origen, usuario y fechas. Sin fechas se muestran los últimos 30 días; se puede consultar hasta 3 meses de una vez.
 
 ---
 
-## 6. Producción
+## 6. Mi perfil
 
-Cuando se fabrican mantas con tela del inventario:
-
-<img src="manual/28-produccion-formulario.webp" alt="Registrar producción" width="720">
-
-1. **+ Registrar producción**.
-2. Elige la **tela** y los **metros por cada manta**.
-3. Elige la **manta** que se fabrica y la **cantidad**.
-4. Escribe el **nombre de la persona** que las fabricó.
-5. La app muestra el cálculo: *"Tela necesaria: 2 m × 3 mantas = 6 metros"*, con cómo quedarán la tela y las mantas.
-6. Pulsa **Registrar producción**. La tela baja y las mantas suben, en un solo paso.
-
-Si no alcanza la tela, la app avisa y **no cambia nada**.
-
-<img src="manual/29-historial-produccion.webp" alt="Historial con la producción" width="720">
-
----
-
-## 7. Mi perfil
-
-<img src="manual/13-mi-perfil.webp" alt="Mi perfil" width="280">
-
-- **Subir foto / Cambiar foto / Quitar foto.** Se aceptan JPG, PNG, WEBP o GIF de hasta 20 MB. Un archivo que no sea una imagen real se rechaza, aunque su nombre termine en .png.
+- **Subir foto / Cambiar foto / Quitar foto.** JPG, PNG, WEBP o GIF de hasta 20 MB.
 - **Cambiar mi contraseña:** la actual y la nueva dos veces.
-- Para cambiar tu usuario o teléfono, pídeselo a un administrador.
-- Al final de la página aparece la **versión de la app**. Sirve para confirmar una actualización o para reportar un problema.
+- Para cambiar tu usuario o teléfono, pídeselo a un socio.
+- Al final aparece la **versión de la app**, útil para reportar un problema.
 
 ---
 
-## 8. Productos (administrador)
+## 7. Productos (socios)
 
-<img src="manual/23-productos.webp" alt="Productos" width="720">
+**+ Crear producto:**
 
-- **+ Crear producto:**
-  - **Nombre.** Es único: no puede haber dos productos con el mismo nombre, sin importar mayúsculas.
-  - **Categoría.** La **unidad es automática**: las mantas se cuentan por unidad (números enteros) y las telas por metros (con decimales).
-  - **Precio.** Mayor que cero.
-  - **Existencias iniciales** y **stock mínimo**, para la alerta de "Stock bajo".
-  - Código de barras (opcional). Se puede escanear.
+- **Nombre:** único; no puede haber dos productos con el mismo nombre.
+- **Categoría:** Café, Comida, Bebidas, Cerveza, Insumos y desechables o Almuerzos.
+- **Se cuenta por:** **Unidad (und)** (viene marcado), Paquete (paq), Kilogramo (kg) o Litro (L). En und y paq solo se aceptan números enteros. La unidad no se puede cambiar después de que el producto tenga movimientos.
+- **Precio** de venta.
+- **Stock inicial** y **stock mínimo**, para la alerta de *Stock bajo*.
+- **Código de barras** (opcional). Se puede escanear.
+
+Los desechables (vasos, bolsas, salseras) se crean en **Insumos y desechables** para controlar su inventario con compras y ajustes.
+
 - **Editar** cambia nombre, precio, mínimo o código. Las ventas anteriores **conservan el precio con que se vendieron**.
 - **Desactivar:** en *Editar*, quita la marca **Producto activo**. Deja de aparecer para vender, pero su historial se conserva. Se ve en el filtro **Inactivos**, desde donde se puede reactivar.
+- El **costo** de cada producto se actualiza solo con el de su última compra.
 
-<img src="manual/24-productos-inactivos.webp" alt="Productos inactivos" width="720">
-
-Los vendedores ven esta pantalla **solo para consultar**:
-
-<img src="manual/14-productos-vendedor.webp" alt="Productos vistos por un vendedor" width="280">
+El empleado ve esta pantalla **solo para consultar**.
 
 ---
 
-## 9. Historial de ventas (administrador)
+## 8. Ventas (socios)
 
-<img src="manual/25-ventas.webp" alt="Ventas" width="720">
+- Elige el periodo: **Última hora**, **Hoy**, **7 días**, **30 días** (por defecto), **3 meses**, o fechas *Desde / Hasta* (máximo 3 meses).
+- **Vendido hoy** y **En el periodo** muestran los totales.
+- **Desglose:** cuánto entró en **efectivo**, por **Nequi**, cuántos **domicilios** y cuánto se cobró por ellos. Cuadra con la Caja.
+- **Ventas por hora:** barras de 7 a. m. a 8 p. m. con la **hora pico**.
+- Cada venta muestra el medio de pago y el tipo (por ejemplo, *Nequi · Domicilio (bodega 37)*). **Ver detalle** muestra los productos, el precio cobrado, el domicilio y quién vendió.
+- **Descargar en Excel:** descarga las ventas que se están viendo (ver abajo).
 
-- Elige el periodo: **Hoy**, **7 días**, **30 días** (por defecto), **3 meses**, o fechas *Desde / Hasta* (máximo 3 meses por consulta).
-- **Vendido hoy**: el dinero recibido hoy (ventas más pagos de personalizadas). **En el periodo**: el total de las fechas elegidas.
-- Las ventas con precio especial dicen **"Con precio especial"** y las hechas sin internet, **"Hecha sin conexión"**.
-- **Ver detalle** muestra cada producto, la cantidad, el precio cobrado, el precio normal con el descuento y quién vendió:
+### El archivo de Excel
 
-<img src="manual/26-detalle-venta.webp" alt="Detalle de venta con precio especial" width="720">
+- Es un archivo **.csv** que Excel abre directamente. Trae **una fila por producto vendido**: fecha, hora, n.° de venta, producto, categoría, cantidad, precio unitario, subtotal, total de la venta, medio de pago, efectivo, Nequi, tipo de venta, bodega, domicilio y vendedor.
+- **No trae gráficas** y **no se actualiza solo**: es una foto de las ventas del periodo elegido en el momento de descargarlo. Para tener datos nuevos, se descarga otra vez.
+- Para gráficas, pega los datos en una plantilla de Excel que ya tenga las gráficas armadas.
 
 ---
 
-## 10. Compras (administrador)
-
-<img src="manual/27-compras.webp" alt="Compras" width="720">
+## 9. Compras (socios)
 
 1. **+ Registrar compra**.
-2. Por cada producto: cantidad y costo. Con **+ Agregar otro producto** se suman más líneas.
-3. Observaciones, por ejemplo el número de factura.
-4. La app muestra el total y cómo quedará el inventario.
-5. Pulsa **Registrar compra**. Aparece *"Compra registrada por $300.000. Las cantidades ya se sumaron al inventario."*
+2. Arriba, opcional: **Proveedor** (por ejemplo, Distriloiza Bovea), **¿Quién pagó?** (Lorena, Luz Mery, Joskin o Luisfer) y **¿Cómo se pagó?** (Efectivo, Nequi o Mixto).
+3. Por cada producto, elige **Por unidad** o **Por paquete**:
+   - **Por unidad:** cantidad y costo por unidad.
+   - **Por paquete:** número de **paquetes**, **unidades por paquete** y **precio del paquete**. La app calcula cuántas unidades entran y su costo. Ejemplo: 2 paquetes de salseras de 50 unidades a $6.200 → entran **100** unidades a **$124** cada una.
+4. **Vence el** (opcional): la fecha de vencimiento de ese lote. Con ella funciona el aviso *Vencen pronto* de Inventario. Si el producto no vence (vasos, bolsas), se deja vacío.
+5. Con **+ Agregar otro producto** se suman más líneas. Observaciones: por ejemplo, el número de factura.
+6. La app muestra el total y cómo quedará el inventario. Pulsa **Registrar compra**.
 
-Las compras no se editan ni se borran. Si hubo un error, se corrige con un ajuste de inventario con su motivo.
+Las compras no se editan ni se borran (tampoco se puede agregar la fecha de vencimiento después). Si hubo un error, se corrige con un ajuste de inventario con su motivo.
 
 ---
 
-## 11. Usuarios (administrador)
-
-<img src="manual/30-usuarios.webp" alt="Administrar usuarios" width="720">
+## 10. Usuarios (socios)
 
 - **+ Crear usuario:** usuario (hasta 12 caracteres), teléfono, contraseña, rol (**Vendedor** o **Administrador**) y si está activo.
 - **Cuentas nuevas:** quien se registra solo queda **esperando aprobación**. Aparece primero en la lista; pulsa **Activar** para darle acceso.
-- **Editar:** cambiar el rol o desactivar la cuenta. Una cuenta desactivada no puede iniciar sesión, pero sus ventas y movimientos se conservan.
+- **Editar:** cambiar el rol o desactivar la cuenta. Una cuenta desactivada no puede entrar, pero sus ventas y movimientos se conservan.
 - **Restablecer contraseña:** cuando alguien la olvida. Dile que la cambie en *Mi perfil*.
 - Siempre debe quedar **al menos un administrador activo**, y nadie puede desactivar su propia cuenta.
 
 ---
 
-## 12. Mensajes y qué hacer
+## 11. Mensajes y qué hacer
 
 | Mensaje | Qué significa | Qué hacer |
 | --- | --- | --- |
 | *Vendiendo sin conexión* | No hay internet o el servidor no responde | Sigue vendiendo; las ventas se envían solas (§3) |
-| *No hay suficiente inventario de … Disponible: N* | Alguien vendió o contó antes que tú | Corrige la cantidad del carrito. Si el inventario está mal, ajústalo con motivo |
-| *La base de datos no responde en este momento…* | Problema momentáneo del servidor | La venta queda guardada en el dispositivo y se envía sola; avisa al administrador si dura |
+| *Escribe la bodega a la que se lleva el domicilio.* | Venta a domicilio sin número de bodega | Escribe la bodega o cambia a Mesa o Para llevar |
+| *El efectivo debe ser mayor que $0 y menor que…* | El valor en efectivo del pago mixto no cuadra | Corrige el valor, o elige Efectivo o Nequi si se pagó todo de una forma |
+| *No hay suficiente inventario de … Disponible: N* | Alguien vendió o contó antes que tú | Corrige la cantidad. Si el inventario está mal, ajústalo con motivo |
+| *La caja del … ya se cerró* | Ya hay cierre ese día | No se puede repetir ni cambiar; revisa el historial de cierres |
+| *No se puede dejar en la caja más de lo que se contó.* | "Se deja para mañana" es mayor que lo contado | Corrige uno de los dos valores |
+| *La base de datos no responde en este momento…* | Problema momentáneo del servidor | La venta queda guardada en el dispositivo y se envía sola; avisa si dura |
 | *Tu sesión expiró. Vuelve a iniciar sesión.* | Pasaron 12 horas | Vuelve a iniciar sesión. Las ventas pendientes se envían a tu nombre |
 | *Demasiados intentos fallidos. Espera…* | 5 contraseñas erradas | Espera 15 minutos o pide que te restablezcan la contraseña |
-| *Demasiados intentos fallidos desde esta conexión…* | Muchas contraseñas erradas, con varios usuarios, en el mismo Wi-Fi | Espera el tiempo que indica el mensaje |
-| *Se crearon demasiadas cuentas en poco tiempo…* | Muchos registros seguidos | Espera, o pide a un administrador que cree tu cuenta |
-| *Ya existe un producto llamado …* | Nombres repetidos no se permiten | Usa otro nombre, por ejemplo con el color o el tamaño |
+| *Ya existe un producto llamado …* | Nombres repetidos no se permiten | Usa otro nombre, por ejemplo con el tamaño o el sabor |
 | *La cantidad contada es igual a la registrada* | El ajuste no cambia nada | No hace falta ajustar |
 | *Elige un periodo de máximo 93 días* | Consulta muy larga | Consulta por partes |
-| *Sección restringida* | Esa pantalla es solo para administradores | — |
-| *Ha ocurrido un error interno. Código de referencia: a1b2c3d4* | Falla no prevista | Anota el código y avísale al administrador: con él se encuentra el detalle (`docs/12` §6) |
+| *Sección restringida* | Esa pantalla es solo para socios | — |
+| *Ha ocurrido un error interno. Código de referencia: a1b2c3d4* | Falla no prevista | Anota el código y avísale a quien administra el sistema |

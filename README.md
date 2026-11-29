@@ -1,94 +1,78 @@
 # Bodega 95
 
-> Sistema de ventas, inventario, compras y caja de **Bodega 95**, un punto de venta de comidas y bebidas en Barranquilla (tinto, café con leche, empanadas, deditos de queso, buñuelos, pastelitos, gaseosas, jugos, agua y cerveza).
+> Sistema de ventas, inventario, compras y caja de **Bodega 95**, un punto de venta de comidas y bebidas en Barranquilla (tinto, café con leche, combos de desayuno, empanadas, deditos de queso, buñuelos, pastelitos, gaseosas, jugos, agua y cerveza).
 
-> **Versión:** `v1.0.0-rc.1`
-
-> **Estado:** ✅ Funcionalmente completo · 🔧 En preparación para producción (se usa en local)
-
-> Sistema propio de Bodega 95: paquete Java `com.bodega95`, base de datos `bodega95_db`.
+> **Versión:** `v1.0.0-rc.1` · **Estado:** ✅ listo para el día de prueba (1 de diciembre de 2026) · 🔧 se usa en local; el kit de producción está listo.
 
 ---
 
 ## 📖 Descripción
 
-Bodega 95 es un sistema para llevar las ventas del local, reemplazando los registros manuales por una plataforma sencilla y confiable. Todo se compra listo y se revende por unidad: no hay producción.
+Bodega 95 reemplaza los registros a mano del local por una app web sencilla que funciona en el computador y en el celular, incluso sin internet para vender.
 
-El sistema permite gestionar productos, inventario, compras, ventas y el cierre de caja diario mediante una aplicación web conectada a un backend centralizado.
-
-La aplicación está diseñada como una plataforma web responsive, adaptable a computadores, laptops, tablets y celulares.
-
-Todos los módulos están implementados e integrados. El sistema se ejecuta en un computador local; la puesta en producción sigue la lista de `docs/06-despliegue.md` (sección 14.4).
-
----
-
-## 🎯 Objetivos
-
-* Controlar el inventario de mantas y telas.
-* Registrar ventas de mantas y telas.
-* Gestionar productos y sus categorías.
-* Controlar la producción de mantas.
-* Registrar los movimientos de inventario.
-* Aplicar precios normales o precios especiales durante una venta.
-* Mantener trazabilidad de las operaciones que afectan el inventario.
-* Facilitar la administración del negocio mediante una interfaz web sencilla.
-* Mantener una arquitectura preparada para futuras ampliaciones.
+- **No se cocina ni se produce nada:** todo se compra listo y se revende **por unidad**.
+- **Pagos:** efectivo, Nequi o mixto (parte en efectivo y parte por Nequi).
+- **Domicilios:** un empleado lleva los pedidos en bicicleta a las bodegas; se cobran **$1.000** por domicilio.
+- **Horario:** lunes a jueves de 7 a. m. a 7 p. m.; viernes y sábado de 7 a. m. a 8 p. m.
+- **Usuarios:** los 4 socios son administradores y el empleado es vendedor.
 
 ---
 
-## ✅ Implementado
+## ✅ Qué hace
 
-### Módulos
+| Módulo | Qué hace |
+| --- | --- |
+| **Vender** | Carrito con búsqueda, categorías y lector de códigos. Precio especial (útil para combos). Antes de confirmar: **Efectivo / Nequi / Mixto** y **Mesa / Para llevar / Domicilio** (con el número de la bodega). |
+| **Ventas sin conexión** | Si se va el internet, se sigue vendiendo: las ventas se guardan en el celular y se envían solas, una sola vez, con su medio de pago y tipo. |
+| **Ventas** (socios) | Reporte por periodo: Última hora, Hoy, 7 días, 30 días, 3 meses o fechas. Desglose por efectivo, Nequi y domicilios, ventas por hora (hora pico) y **Descargar en Excel**. |
+| **Caja** | Gastos pagados con la plata de la caja y **cierre diario**: la base sale sola del cierre anterior, se cuenta el efectivo, se compara con lo esperado (verde, amarillo o rojo) y se anota cuánto se deja para mañana. También compara lo recibido por Nequi. Por ahora solo los socios cierran; el empleado solo anota gastos. |
+| **Inventario** | Existencias, alertas de stock bajo, ajustes por conteo con motivo fijo (Dañado, Vencido, Consumo de socios o empleado, Error de conteo, Otro) e historial de movimientos. Aviso **Vencen pronto** con los lotes que vencen en 3 días. |
+| **Compras** (socios) | Proveedor, socio que pagó, medio de pago, compra **por paquete** (calcula el costo por unidad) y fecha de vencimiento por lote. Actualiza el costo del producto. |
+| **Productos** (socios) | Categorías Café, Comida, Bebidas, Cerveza, Insumos y desechables y Almuerzos; unidades und, kg, L y paq; código de barras; activar y desactivar. |
+| **Usuarios** (socios) | Registro del vendedor con aprobación, roles, restablecer contraseña, perfil con foto. |
+| **App instalable** | Se instala en el celular como una app, con el nombre y los colores de Bodega 95. |
+| **Copias de seguridad** | Copias automáticas y prueba de restauración (`docs/09-copias-de-seguridad.md`). |
 
-| Módulo               | Qué hace                                                                                  |
-| -------------------- | ----------------------------------------------------------------------------------------- |
-| Autenticación        | Inicio de sesión con JWT, contraseñas cifradas con BCrypt, aviso de sesión vencida.       |
-| Usuarios             | Registro de vendedores con aprobación del administrador, roles, restablecer contraseña, perfil con foto. |
-| Productos            | Mantas (`#`) y telas (metros), código interno automático, código de barras, activar/desactivar. |
-| Inventario           | Existencias separadas del producto, historial de movimientos, alertas de stock bajo, ajustes por conteo físico. |
-| Ventas               | Carrito, escáner de códigos, precio especial por producto, descuento, protección contra doble envío. |
-| Compras              | Entradas de inventario con verificación del total en el backend.                          |
-| Producción           | Consumo de tela y generación de mantas en una sola transacción.                           |
-| Personalizadas       | Mantas por encargo con descuento de tela, abono inicial, pagos posteriores y saldo.       |
-| App instalable (PWA) | Instalación en computador y celular; abre aunque no haya conexión.                        |
-| Ventas sin conexión  | Si se va Internet o el servidor, se sigue vendiendo: las ventas se guardan en el dispositivo y se envían solas al volver la conexión, sin duplicarse. |
-| Datos al día         | Las pantallas se actualizan solas al volver a la app, al volver la conexión y cada minuto. |
-| Copias de seguridad  | Copias automáticas cada 2 horas de 6:00 a 21:00 y al encender el equipo, prueba semanal de restauración (`docs/09-copias-de-seguridad.md`). |
+### Reglas que cumple siempre el servidor
 
-### Garantías del backend
-
-* Los cálculos de precios, totales y descuentos se repiten en el servidor.
-* El inventario nunca queda negativo; las mantas solo admiten cantidades enteras.
-* Bloqueo de la fila de inventario para que dos ventas simultáneas no vendan la misma unidad.
-* Una manta no puede quedar en metros ni una tela en `#`; no se cambia la unidad de un producto con historial.
-* Ventas, compras y producciones registradas no se editan ni se borran (trazabilidad).
-* Ninguna operación se registra dos veces por un reintento tras un corte de conexión (ventas, compras, producción, personalizadas y pagos).
-* Permisos por rol aplicados en el servidor (ver **Roles**).
-* Bloqueo temporal tras 5 intentos fallidos de inicio de sesión.
+- Los precios, totales, el valor del domicilio y el cierre de caja se calculan en el servidor: lo que envía el celular no puede cambiarlos.
+- El inventario nunca queda negativo y dos ventas simultáneas no venden la misma unidad.
+- Ventas, compras y cierres de caja no se editan ni se borran (trazabilidad).
+- Ninguna operación se registra dos veces por un reintento tras un corte de conexión.
+- Un solo cierre de caja por día.
+- Permisos por rol en el servidor (ver **Roles**). Bloqueo temporal tras 5 intentos fallidos de inicio de sesión.
 
 ---
 
-## 📌 Pendiente para producción
+## 👥 Roles
 
-* Elegir dónde se instalará (recomendado: servidor en la nube) y el dominio. El **kit de instalación** ya está listo y probado: `deploy/` y **`docs/13-produccion.md`** (HTTPS automático, copias, actualizar con vuelta atrás automática, importar los datos del PC).
-* Recorrido manual de los flujos críticos con datos reales.
-* Completar la lista de `docs/06-despliegue.md` → sección 14.4.
+| | Socio (administrador) | Empleado (vendedor) |
+| --- | :---: | :---: |
+| Vender (también sin conexión) | ✔ | ✔ |
+| Ver inventario, ajustar por conteo con motivo, ver lo que vence | ✔ | ✔ |
+| Consultar productos y precios | ✔ | ✔ |
+| Anotar gastos de caja de hoy | ✔ | ✔ |
+| Cierre de caja, días anteriores e historial de cierres | ✔ | |
+| Reporte de ventas y Excel | ✔ | |
+| Compras | ✔ | |
+| Crear y editar productos, categorías y unidades | ✔ | |
+| Usuarios | ✔ | |
 
-Sin conexión solo se pueden **registrar ventas** (detalles en `docs/08-frontend.md`, sección 30A). Compras, producción, ajustes y personalizadas requieren conexión.
+Los permisos se aplican en el backend (`SecurityConfig`); el menú solo esconde lo que no corresponde.
 
 ---
 
 ## ⚡ Inicio rápido (local)
 
-Requisitos: Java 21, Node.js 20+, PostgreSQL 16+.
+Requisitos: Java 21, Node.js 20+ y PostgreSQL 16+.
 
 ```bash
 createdb -U postgres bodega95_db
 ```
 
-1. `backend/src/main/resources/application-dev.example.yml` → copiar como `application-dev.yml` y poner la contraseña de PostgreSQL.
-2. `backend/.env.example` → copiar como `backend/.env` y completar.
-3. `frontend/.env.example` → copiar como `frontend/.env`.
+1. Copia `backend/src/main/resources/application-dev.example.yml` como `application-dev.yml` y pon la contraseña de PostgreSQL.
+2. Copia `backend/.env.example` como `backend/.env` y complétalo (clave JWT y el primer administrador).
+3. Copia `frontend/.env.example` como `frontend/.env`.
 
 ```bash
 cd backend && ./mvnw spring-boot:run
@@ -98,41 +82,22 @@ cd backend && ./mvnw spring-boot:run
 cd frontend && npm ci && npm run dev
 ```
 
-En Windows el backend se arranca con `mvnw.cmd spring-boot:run`. Guía completa: `docs/06-despliegue.md`, sección 14.
+En Windows el backend se arranca con `mvnw.cmd spring-boot:run`. Al arrancar por primera vez se crean las categorías, las unidades y el primer administrador. Guía completa: `docs/06-despliegue.md`, sección 14.
+
+**Configuración del negocio** (en `application.yml` o variables de entorno):
+
+| Valor | Variable | Por defecto |
+| --- | --- | --- |
+| Valor del domicilio | `DELIVERY_FEE` | `1000` |
 
 ---
 
 ## 🛠️ Tecnologías
 
-### Frontend
-
-* React
-* JavaScript
-* JSX
-* CSS
-* Vite
-* React Router
-
-### Backend
-
-* Java 21
-* Spring Boot
-* Spring Data JPA
-* Hibernate
-* MapStruct
-* Lombok
-* Bean Validation
-* JWT
-
-### Base de datos
-
-* PostgreSQL
-* Flyway
-
-### Herramientas
-
-* Git
-* GitHub
+- **Frontend:** React, Vite, React Router, CSS. App instalable (PWA) con ventas sin conexión.
+- **Backend:** Java 21, Spring Boot, Spring Security con JWT, Spring Data JPA, Hibernate, MapStruct, Lombok, Bean Validation.
+- **Base de datos:** PostgreSQL con migraciones Flyway.
+- **Despliegue:** Docker Compose y Caddy (HTTPS automático) en `deploy/`.
 
 ---
 
@@ -140,331 +105,74 @@ En Windows el backend se arranca con `mvnw.cmd spring-boot:run`. Guía completa:
 
 ```text
 Bodega95/
-│
 ├── backend/                         Spring Boot (Java 21)
 │   ├── src/main/java/com/bodega95/backend/
-│   │   ├── common/                  DTO, excepciones y utilidades compartidas
-│   │   ├── config/                  CORS, datos iniciales, Jackson, OpenAPI
-│   │   ├── security/                JWT, filtro y permisos por rol
+│   │   ├── common/  config/  security/  user/
 │   │   ├── product/  productcategory/  unit/
 │   │   ├── inventory/  inventorymovement/  movementtype/  sourcetype/
-│   │   ├── sale/  purchase/  production/  order/
-│   │   └── user/
+│   │   ├── sale/                    Ventas: pago, tipo de venta y domicilio
+│   │   ├── cashclosing/             Caja: gastos y cierre diario
+│   │   ├── purchase/                Compras, paquetes y vencimientos
+│   │   └── production/  order/      Sin uso por ahora (order: fase 2, almuerzos)
 │   ├── src/main/resources/
-│   │   ├── db/migration/            Migraciones Flyway (V1 … V22)
-│   │   ├── application.yml
-│   │   ├── application-dev.example.yml
-│   │   └── application-prod.yml
-│   ├── src/test/                    Pruebas automatizadas
-│   ├── .env.example
-│   └── pom.xml
-│
+│   │   ├── db/migration/            Migraciones Flyway (V1 … V26)
+│   │   └── application*.yml
+│   └── src/test/                    Pruebas automáticas
 ├── frontend/                        React + Vite
-│   ├── public/                      Íconos, manifiesto PWA, página sin conexión
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── services/                Llamadas a la API
-│   │   ├── styles/
-│   │   ├── utils/
-│   │   ├── App.jsx
-│   │   └── main.jsx
-│   ├── .env.example
-│   └── package.json
-│
-├── database/
-│   └── exports/                     Exportación del esquema (referencia)
-│
-├── deploy/                          Kit de producción: Docker Compose, Caddy (HTTPS),
-│                                    deploy.sh, verify.sh, import-data.sh
-│
-├── scripts/
-│   ├── backup/                      Copias de seguridad y prueba de restauración
-│   └── perf/                        Prueba de carga (docs/12)
-│
-├── docs/
-│   ├── diagrams/
-│   │   ├── architecture/
-│   │   ├── erd/
-│   │   └── exports/
-│   ├── 00-vision.md
-│   ├── 01-requisitos.md
-│   ├── 02-reglas-negocio.md
-│   ├── 03-arquitectura.md
-│   ├── 04-base-de-datos.md
-│   ├── 05-api.md
-│   ├── 06-despliegue.md
-│   ├── 07-modelo-de-datos.md
-│   ├── 08-frontend.md
-│   ├── 09-copias-de-seguridad.md
-│   ├── 10-certificacion.md          Matriz de certificación: criterios, estado y evidencia
-│   ├── 11-pendientes-responsable.md Tareas que solo puede hacer la dueña del proyecto
-│   ├── 12-rendimiento-y-monitoreo.md Prueba de carga, estado del sistema, log y respuesta a incidentes
-│   ├── 13-produccion.md             Instalación en un servidor con el kit deploy/ (HTTPS, copias, actualizar y volver atrás)
-│   ├── 14-manual-de-usuario.md      Manual para administrador y vendedor, con capturas (docs/manual/)
-│   └── 15-aceptacion.md             Los 24 escenarios de aceptación, criterios del negocio y acta
-│
-└── README.md
+│   ├── public/                      Íconos, manifiesto de la app, página sin conexión
+│   └── src/  (pages, components, services, styles, utils, tutorials)
+├── deploy/                          Kit de producción (Docker Compose, Caddy, scripts)
+├── scripts/                         Copias de seguridad y prueba de carga
+├── database/exports/                Esquema de referencia
+├── docs/                            Documentación (ver abajo)
+└── CHANGELOG.md
 ```
 
 ---
 
 ## 📄 Documentación
 
-Toda la documentación técnica y funcional del proyecto se encuentra en la carpeta **`docs/`**.
+- **Manual de usuario** para socios y empleado: [`docs/14-manual-de-usuario.md`](docs/14-manual-de-usuario.md).
+- Historial de cambios: [`CHANGELOG.md`](CHANGELOG.md).
+- Instalación y producción: `docs/06-despliegue.md` y `docs/13-produccion.md`.
+- Copias de seguridad: `docs/09-copias-de-seguridad.md`.
+- Rendimiento, monitoreo e incidentes: `docs/12-rendimiento-y-monitoreo.md`.
+- API (Swagger en desarrollo: `/swagger-ui`): `docs/05-api.md`.
 
-Incluye:
-
-* Visión del proyecto.
-* Requisitos funcionales y no funcionales.
-* Reglas de negocio.
-* Arquitectura del sistema.
-* Modelo de base de datos.
-* Documentación de la API.
-* Estrategia de despliegue e instalación paso a paso.
-* Modelo de datos.
-* Frontend.
-* Copias de seguridad y recuperación.
-* Certificación de calidad (matriz de criterios) y pendientes de la responsable.
-* Rendimiento, monitoreo y respuesta a incidentes.
-* Puesta en producción con el kit `deploy/`.
-* Manual de usuario y guía de aceptación.
-* Historial de versiones: `CHANGELOG.md`.
-* Diagramas técnicos y funcionales.
-
----
-
-## 👥 Roles del sistema
-
-* **Administrador:** todo el sistema, incluidos productos, categorías, unidades, compras, montos de ventas y usuarios. Revisa en el historial de Inventario los ajustes que hacen los vendedores.
-* **Vendedor:** registra ventas, consulta productos, **ajusta el inventario por conteo físico** y usa Producción y Personalizadas. No modifica datos maestros ni ve montos de ventas y compras.
-
-Los permisos se aplican en el backend (`SecurityConfig`); la tabla completa está en `docs/02-reglas-negocio.md` (RN-24A).
-
----
-
-## 📦 Productos e inventario
-
-El sistema utiliza un modelo general de productos que permite manejar diferentes categorías.
-
-Actualmente se contemplan:
-
-* **Manta:** cantidades expresadas en unidades enteras (`#`).
-* **Tela:** cantidades expresadas en metros.
-
-Cada producto mantiene su información de precios y configuración, mientras que la existencia actual se administra mediante su registro de inventario.
-
-La cantidad actual de inventario se encuentra en `Inventory.quantity`.
-
-Los cambios de existencia se registran mediante movimientos de inventario, permitiendo identificar operaciones como:
-
-* Compra.
-* Venta.
-* Producción.
-* Ajuste.
-
-El campo `minimumStock` representa un nivel mínimo de referencia y no la existencia actual.
-
----
-
-## 💰 Ventas
-
-Las ventas permiten trabajar con el precio base del producto y, cuando sea necesario, aplicar un precio especial o personalizado para un producto específico dentro de la venta.
-
-El precio especial:
-
-* Se aplica únicamente a esa venta.
-* No modifica permanentemente el precio base del producto.
-* Puede utilizarse incluso para una sola unidad.
-* Permite calcular el descuento correspondiente respecto al precio original.
-
-El precio finalmente aplicado se conserva en el detalle de la venta.
-
----
-
-## 🏭 Producción
-
-El módulo de producción permite registrar la transformación de materia prima en productos terminados.
-
-En el caso de producción de mantas:
-
-* Se selecciona el producto de tela utilizado.
-* Se indica la cantidad de tela requerida por manta.
-* Se selecciona el producto de manta generado.
-* Se indica la cantidad de mantas producidas.
-* Se descuenta la tela utilizada del inventario.
-* Se incrementa el inventario de mantas producidas.
-* Se registran los movimientos correspondientes.
-
-Estas operaciones se ejecutan de forma transaccional para mantener la consistencia del inventario.
-
----
-
-## 🔐 Seguridad
-
-El sistema utiliza autenticación mediante JWT.
-
-Las solicitudes protegidas utilizan el token de autorización correspondiente.
-
-El backend es responsable de:
-
-* Autenticación.
-* Autorización.
-* Validación de datos.
-* Aplicación de reglas de negocio.
-* Control de acceso según el rol.
-* Protección de las operaciones sensibles.
+Los documentos de requisitos, reglas, arquitectura, modelo de datos, certificación y aceptación (`docs/00` a `docs/04`, `docs/07`, `docs/08`, `docs/10`, `docs/11` y `docs/15`) vienen del proyecto base y todavía no incluyen los cambios de Bodega 95 (pago, domicilio, caja, compras por paquete). Lo que cambió está en `CHANGELOG.md`.
 
 ---
 
 ## 🧪 Pruebas
 
-**Automáticas (backend)** — `./mvnw test`, contra una base de pruebas separada (`bodega95_test`):
+**Backend** — `./mvnw test`, contra una base de pruebas separada (`createdb -U postgres bodega95_test`). 161 pruebas; el build falla si la cobertura baja del 85 % de líneas. Además de las del proyecto base, cubren lo propio de Bodega 95:
 
-| Prueba                     | Qué comprueba                                                                 |
-| -------------------------- | ----------------------------------------------------------------------------- |
-| `BackendApplicationTests`  | Las 22 migraciones se aplican desde cero y el esquema coincide con las entidades. |
-| `SalePricingTest`          | Precio especial ($80.000 → $70.000 = 12,5 %), varios productos, precio histórico, rechazos, producto desactivado, ventas inmodificables. |
-| `PurchaseFlowTest`         | Compras: entradas de inventario, total, productos no comprables o inactivos, sin cambios parciales, reintento sin duplicar. |
-| `ProductionFlowTest`       | Producción: consumo de tela y mantas generadas, tela insuficiente, validaciones, reintento sin duplicar. |
-| `CustomOrderFlowTest`      | Personalizadas: abono, pagos, saldo, límites, reintentos de la personalizada y de cada pago sin duplicar. |
-| `MovementFilterTest`       | Ajuste 15 → 12 con motivo y usuario; filtros del historial por tipo, origen, usuario y fechas. |
-| `ProductNameTest`          | No se permiten nombres de producto repetidos (mayúsculas, espacios, productos desactivados). |
-| `SimultaneousRetryTest`    | La misma venta o compra enviada 4 veces a la vez se registra una sola vez. |
-| `AuthenticationSecurityTest` | Inicio de sesión real: contraseñas cifradas y nunca en respuestas, mensajes genéricos, token vencido o alterado, usuario desactivado, vendedor sin poder crear administradores, registro pendiente y limitado, bloqueo tras 5 intentos y desbloqueo al restablecer la contraseña. |
-| `LoginAttemptServiceTest`  | Límites de inicio de sesión y registro: duración, reinicio del backend, nadie bloquea a otra persona, ataques repartidos, fallos simultáneos. |
-| `BusinessFlowHttpTest`     | Recorrido completo por HTTP: datos maestros → compra → producción → venta → personalizada y pagos → inventario → historial → usuarios → perfil y foto. |
-| `UserManagementTest`       | Usuarios: duplicados, roles, no cambiarse el propio rol, contraseñas, foto de perfil (tipo real, 20 MB). |
-| `LastAdminRuleTest`        | Nunca se queda el sistema sin un administrador activo. |
-| `CatalogAdminTest`         | Categorías y unidades: alta, edición, duplicados, desactivación. |
-| `InventoryQueryTest`       | Estados agotado/bajo/normal, ajustes inválidos, movimientos manuales solo como ajuste. |
-| `ApiValidationTest`        | Datos inválidos enviados por HTTP responden 400/404/405 con mensaje claro, nunca 500. |
-| `RolePermissionsTest`      | Qué puede y qué no puede hacer cada rol.                                      |
-| `ConcurrentSaleTest`       | Dos ventas simultáneas de la última unidad: solo una se registra. Una venta sin conexión reenviada no se duplica; si al sincronizar ya no hay existencias, se rechaza. |
-| `ProductRulesTest`         | Categoría ↔ unidad, enteros en mantas, precio de compra = precio unitario.     |
-| `ImageSignatureTest`       | La foto de perfil se valida por su contenido real.                            |
-| `UnexpectedErrorLoggingTest` | Un error no previsto queda en el log con un código de referencia y el usuario no ve detalles internos. |
-| `DateRangeTest`, `HistoryAndMonitoringHttpTest` | Historiales por periodo (30 días por defecto, máximo 93), estado del sistema (`/actuator/health`) sin detalles internos y registro de operaciones con usuario y motivo del rechazo, sin contraseñas. |
-| `MonitoringUnitTest` | Peticiones lentas registradas sin parámetros; alerta en el log si la base o el disco fallan y aviso al recuperarse. |
-
-**Cobertura (JaCoCo):** 93 % de líneas del backend (135 pruebas). El build falla si baja del 85 % de líneas o del 65 % de ramas. Informe: `backend/target/site/jacoco/index.html` tras `./mvnw test`, y como artefacto `cobertura-backend` en cada ejecución de la CI. Las pruebas se ejecutan en orden aleatorio para detectar dependencias ocultas entre ellas.
+| Prueba | Qué comprueba |
+| --- | --- |
+| `SalePaymentAndDeliveryHttpTest` | Efectivo, Nequi y mixto; domicilio sin bodega no se guarda; domicilio suma $1.000 y el cliente no puede cambiar el valor; venta sin conexión reenviada no se duplica y conserva pago y tipo. |
+| `CashClosingFlowTest` | Cierre con gastos y pagos mixtos, un cierre por día, reenvío sin duplicar, base tomada del cierre anterior, lo que se deja y lo que se retira, permisos del empleado. |
+| `PurchaseDetailsTest` | 2 paquetes de $6.200 con 50 unidades = $124 la unidad e inventario +100; proveedor y quién pagó; aviso de vencimiento con las unidades que quedan del lote. |
+| `UnitUtilsTest`, `InitialCatalogTest` | Unidades enteras y decimales; categorías y unidades iniciales. |
+| `RolePermissionsTest` y otras | Permisos por rol, validaciones, ventas simultáneas, inicio de sesión y registro de operaciones. |
 
 **Frontend:** `npm run lint` y `npm run build`.
 
-**Punta a punta** (`frontend/e2e/offline-sync.e2e.cjs`): navegador real contra backend y base de prueba. Cubre ventas sin conexión, app reabierta sin conexión, corte de conexión justo al enviar (no duplica), conflicto con otro vendedor y "Reintentar", dispositivo compartido entre vendedores, compra con corte de conexión al guardar (no duplica), motivo obligatorio y filtros del historial, dos pestañas sincronizando a la vez, sesión vencida sin conexión, dispositivo sin espacio, recorrido por las 9 páginas con cada rol, actualización automática, ausencia de violaciones de la CSP, servidor caído al guardar y aviso al salir con datos sin guardar (13 escenarios). Instrucciones en `frontend/e2e/README.md`.
+**Punta a punta** (`frontend/e2e/`): los ensayos con navegador real vienen del proyecto base y **todavía usan productos de prueba antiguos**; hay que adaptarlos a Bodega 95 antes de confiar en ellos.
 
-**Ensayo de aceptación** (`frontend/e2e/acceptance.e2e.cjs`): los 24 escenarios del checklist de aceptación por la interfaz, el vendedor en tamaño de celular y el administrador en computador (24/24). Prepara la aceptación de la responsable del negocio (`docs/15-aceptacion.md`).
-
-**Estado de certificación:** `docs/10-certificacion.md` lista cada criterio de calidad con su estado (verificado, pendiente o fallido) y la evidencia que lo respalda.
-
-**Integración continua:** `.github/workflows/ci.yml` ejecuta todo lo anterior en cada push y pull request (pestaña **Actions** de GitHub), además de un escaneo de vulnerabilidades conocidas en las dependencias del backend y del frontend (OSV-Scanner). Dependabot (`.github/dependabot.yml`) propone actualizaciones cada semana. CodeQL analiza el código. Para reportar un problema de seguridad: `SECURITY.md`.
-
-**Rendimiento:** prueba de carga con 3 años de datos y 40 usuarios simultáneos, sin errores de servidor y con p95 por debajo de 270 ms (`docs/12-rendimiento-y-monitoreo.md`; scripts en `scripts/perf/`).
-
-**Manuales:** recorrido de los flujos críticos desde la interfaz (lista en `docs/06-despliegue.md`, sección 14.4).
+**Integración continua:** `.github/workflows/ci.yml` ejecuta las pruebas en cada push (pestaña **Actions**), con escaneo de vulnerabilidades, Dependabot y CodeQL. Para reportar un problema de seguridad: `SECURITY.md`.
 
 ---
 
-## 🚀 Estado del proyecto
+## 📌 Pendiente
 
-**Versión actual:** `v1.0.0-rc.1` (versión candidata)
-
-**Estado:** funcionalmente completo, en uso local; kit de producción listo y probado (`docs/13-produccion.md`), a la espera de elegir servidor y dominio.
-
-La versión `v1.0.0` corresponderá a la primera puesta en uso con los datos reales del negocio.
-
----
-
-## 📈 Evolución del proyecto
-
-El proyecto utiliza versionado semántico para identificar los principales hitos de desarrollo.
-
-| Versión                   | Objetivo                                                                                                                      |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| **v0.1.0**                | Estructura inicial del proyecto, repositorio y documentación.                                                                 |
-| **v0.2.0**                | Diseño e implementación inicial de la base de datos.                                                                          |
-| **v0.3.0**                | Inicio del desarrollo del backend y establecimiento de la arquitectura y lógica base.                                         |
-| **v0.4.0**                | Consolidación del backend e inicio del desarrollo e integración del frontend.                                                 |
-| **v1.0.0-rc.1**           | Todos los módulos integrados, permisos por rol, pruebas automatizadas y copias de seguridad. Versión candidata.             |
-| **Versiones posteriores** | Integración completa, pruebas funcionales, validación con datos reales, preparación para producción y nuevas funcionalidades. |
-| **v1.0.0**                | Primera versión estable destinada al uso oficial del negocio.                                                                 |
-
-> Las versiones posteriores se definirán de acuerdo con el avance real del proyecto y no como un cronograma rígido.
-
----
-
-## 📅 Plan de desarrollo
-
-### Sprint 0
-
-Análisis y diseño del sistema.
-
-### Sprint 1
-
-Diseño e implementación inicial de la base de datos.
-
-### Sprint 2
-
-Desarrollo del backend.
-
-* Arquitectura base.
-* Entidades y persistencia.
-* CRUD de módulos principales.
-* Reglas de negocio.
-* Gestión de inventario.
-* Compras.
-* Producción.
-* Ventas.
-* Seguridad y autenticación.
-* Documentación de API.
-
-### Sprint 3
-
-Desarrollo e integración del frontend.
-
-* Estructura de la aplicación web.
-* Autenticación.
-* Gestión de productos.
-* Producción.
-* Ventas.
-* Integración con la API.
-
-### Sprint 4
-
-Integración completa del sistema y pruebas funcionales.
-
-### Sprint 5
-
-Validación con datos reales y corrección de errores.
-
-### Sprint 6
-
-Preparación e implementación local.
-
-### Sprint 7
-
-Evaluación de futuras necesidades de despliegue y funcionalidades adicionales.
-
----
-
-## 📌 Filosofía del proyecto
-
-Este software está siendo desarrollado para un negocio real.
-
-Cada decisión de diseño prioriza:
-
-* Simplicidad para el usuario.
-* Confiabilidad de la información.
-* Mantenibilidad del código.
-* Seguridad.
-* Consistencia de los datos.
-* Escalabilidad para futuras versiones.
-* Documentación clara y actualizada.
-
-La tecnología se adapta al negocio, no el negocio a la tecnología.
+- Cargar los productos reales desde la app (Productos → Crear producto), con su stock mínimo.
+- Decidir si el empleado vuelve a hacer el cierre de caja, y si sería «a ciegas» (sin ver el efectivo esperado).
+- Adaptar los ensayos punta a punta (`frontend/e2e/`) y los documentos técnicos de `docs/`.
+- **Después:** gastos y cruce de cuentas entre socios; pedidos de almuerzo (fase 2); tablero en Looker Studio o Excel conectado cuando el sistema esté en la nube.
+- Elegir servidor y dominio para producción (`docs/13-produccion.md`).
 
 ---
 
 ## 📜 Licencia
 
-Este proyecto es de uso privado: **todos los derechos reservados**. El código se puede ver, pero no copiar, modificar, distribuir ni usar sin permiso por escrito. Ver [`LICENSE`](LICENSE).
+Uso privado: **todos los derechos reservados**. El código se puede ver, pero no copiar, modificar, distribuir ni usar sin permiso por escrito. Ver [`LICENSE`](LICENSE).
