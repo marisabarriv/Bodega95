@@ -194,10 +194,10 @@ Cada entrada (+) y salida (−) queda con su origen (venta, compra o ajuste), la
 
 - **Nombre:** único; no puede haber dos productos con el mismo nombre.
 - **Categoría:** Comida, Bebidas, Café, Cerveza, Insumos y desechables o Almuerzos.
-- **Se cuenta por:** **Unidad (und)** (viene marcado), Paquete (paq), Kilogramo (kg), Litro (L) u Onza (oz). En und y paq solo se aceptan números enteros. La unidad no se puede cambiar después de que el producto tenga movimientos.
+- **Se cuenta por:** lo pone la **categoría**. Comida, Bebidas, Café, Cerveza y Almuerzos van siempre por **Unidad (und)** y no se puede cambiar. En **Insumos y desechables** viene Unidad, pero se puede elegir Paquete (paq), Kilogramo (kg), Litro (L) u Onza (oz) (por ejemplo, café molido en kg o vasos por paquete). En und y paq solo se aceptan números enteros. La unidad no se puede cambiar después de que el producto tenga movimientos.
+- **Código de barras:** escanea una unidad del producto. Todas las unidades iguales traen el mismo código, así que sirve para vender y para contar. Cada marca, sabor o tamaño es un producto aparte con su propio código.
 - **Precio** de venta.
 - **Stock inicial** y **stock mínimo**, para la alerta de *Stock bajo*.
-- **Código de barras** (opcional). Se puede escanear.
 
 **Café:** cada tamaño es un producto con su precio y se cuenta por unidad, con la onza en el nombre: *Tinto 3 oz*, *Café con leche 7 oz*. En la caja se toca el producto y suma una unidad.
 

@@ -29,6 +29,44 @@ class ProductRulesTest {
 
     // ---------- categoría ↔ unidad ----------
 
+    private static final Unit UND =
+            Unit.builder().name("Unidad").abbreviation("und").build();
+
+    private static final Unit KILO =
+            Unit.builder().name("Kilogramo").abbreviation("kg").build();
+
+    private static final Unit PAQUETE =
+            Unit.builder().name("Paquete").abbreviation("paq").build();
+
+    private static final Unit ONZA =
+            Unit.builder().name("Onza").abbreviation("oz").build();
+
+    @Test
+    void comidaBebidasCafeCervezaYAlmuerzosVanPorUnidad() {
+        for (String name : new String[] { "Comida", "Bebidas", "Café", "Cerveza", "Almuerzos" }) {
+            ProductCategory category = ProductCategory.builder().name(name).build();
+
+            assertThatCode(() -> ProductServiceImpl.validateCategoryMatchesUnit(category, UND))
+                    .as(name).doesNotThrowAnyException();
+            for (Unit other : new Unit[] { KILO, PAQUETE, ONZA }) {
+                assertThatThrownBy(() -> ProductServiceImpl.validateCategoryMatchesUnit(category, other))
+                        .as(name + " en " + other.getAbbreviation())
+                        .isInstanceOf(IllegalArgumentException.class)
+                        .hasMessageContaining("Unidad");
+            }
+        }
+    }
+
+    @Test
+    void insumosYDesechablesDejaElegirLaUnidad() {
+        ProductCategory insumos = ProductCategory.builder().name("Insumos y desechables").build();
+
+        for (Unit unit : new Unit[] { UND, KILO, PAQUETE, ONZA }) {
+            assertThatCode(() -> ProductServiceImpl.validateCategoryMatchesUnit(insumos, unit))
+                    .as(unit.getAbbreviation()).doesNotThrowAnyException();
+        }
+    }
+
     @Test
     void mantaEnUnidadEsValida() {
         assertThatCode(() -> ProductServiceImpl.validateCategoryMatchesUnit(MANTA, UNIDAD))

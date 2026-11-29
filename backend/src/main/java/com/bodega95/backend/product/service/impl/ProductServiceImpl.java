@@ -309,22 +309,36 @@ public class ProductServiceImpl implements ProductService {
 
 
     /**
+     * Categorías de Bodega 95 que se venden siempre por unidad: la unidad
+     * la pone la categoría y no se puede cambiar. «Insumos y desechables»
+     * (y cualquier otra categoría) deja elegir: café molido en kg, leche
+     * en L, vasos por paquete...
+     */
+    static final java.util.Set<String> UNIT_ONLY_CATEGORIES = java.util.Set.of(
+            "comida", "bebidas", "café", "cafe", "cerveza", "almuerzos");
+
+    /**
      * Regla de unidades por categoría.
      *
-     * En Bodega 95 el usuario elige la unidad de cada producto (por
-     * defecto "Unidad (und)"), así que las categorías nuevas (Café,
-     * Comida, Bebidas, Cerveza, Insumos y desechables, Almuerzos) no
-     * obligan una unidad. Solo se conserva, por compatibilidad con
-     * datos antiguos, que una categoría "Manta" vaya en unidades enteras
-     * y una "Tela" en una unidad con decimales.
+     * Comida, Bebidas, Café, Cerveza y Almuerzos van siempre por Unidad
+     * (und). Insumos y desechables deja elegir la unidad. Por
+     * compatibilidad con datos antiguos, una categoría "Manta" va en
+     * unidades enteras y una "Tela" en una unidad con decimales.
      */
     static void validateCategoryMatchesUnit(
             ProductCategory category,
             Unit unit) {
 
         String categoryName = category.getName() != null
-                ? category.getName().toLowerCase().trim()
+                ? category.getName().toLowerCase(java.util.Locale.ROOT).trim()
                 : "";
+
+        if (UNIT_ONLY_CATEGORIES.contains(categoryName) && !isUnitUnit(unit)) {
+
+            throw new IllegalArgumentException(
+                    "Los productos de " + category.getName().trim()
+                            + " se cuentan por Unidad (und).");
+        }
 
         if (categoryName.contains("manta")
                 && !UnitUtils.isWholeUnit(unit)) {
@@ -341,6 +355,23 @@ public class ProductServiceImpl implements ProductService {
                     "Las telas se registran en una unidad con decimales (por ejemplo, metros)."
             );
         }
+    }
+
+
+    /** true si es la unidad «Unidad» (und, o "#" en datos antiguos). */
+    private static boolean isUnitUnit(Unit unit) {
+
+        if (unit == null) {
+            return false;
+        }
+
+        String abbreviation = unit.getAbbreviation() == null
+                ? ""
+                : unit.getAbbreviation().trim().toLowerCase(java.util.Locale.ROOT);
+
+        return abbreviation.equals("und")
+                || abbreviation.equals("#")
+                || "unidad".equalsIgnoreCase(unit.getName() == null ? "" : unit.getName().trim());
     }
 
 

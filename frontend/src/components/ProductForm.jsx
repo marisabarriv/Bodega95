@@ -22,6 +22,16 @@ function defaultUnitId(units) {
   return unit ? unit.id : "";
 }
 
+/**
+ * Categorías que se venden siempre por Unidad (igual que el servidor):
+ * la unidad la pone la categoría. Las demás (Insumos y desechables)
+ * dejan elegir.
+ */
+const UNIT_ONLY_CATEGORIES = ["comida", "bebidas", "café", "cafe", "cerveza", "almuerzos"];
+
+const isUnitOnlyCategory = (category) =>
+  UNIT_ONLY_CATEGORIES.includes(String(category?.name || "").trim().toLowerCase());
+
 function ProductForm({ product = null, onSuccess, onCancel }) {
   const isEditing = Boolean(product);
 
@@ -126,10 +136,24 @@ function ProductForm({ product = null, onSuccess, onCancel }) {
   const handleChange = (event) => {
     const { name, value, type, checked } = event.target;
 
-    setForm((previous) => ({
-      ...previous,
-      [name]: type === "checkbox" ? checked : value,
-    }));
+    setForm((previous) => {
+      const next = {
+        ...previous,
+        [name]: type === "checkbox" ? checked : value,
+      };
+
+      // «Se cuenta por» lo pone la categoría: Comida, Bebidas, Café,
+      // Cerveza y Almuerzos van por Unidad. Al pasar a Insumos se deja
+      // Unidad y se puede cambiar.
+      if (name === "categoryId") {
+        const category = categories.find((item) => String(item.id) === String(value));
+        if (isUnitOnlyCategory(category) || !previous.unitId) {
+          next.unitId = defaultUnitId(units) || previous.unitId;
+        }
+      }
+
+      return next;
+    });
 
     setResult("");
     setResultType("");
@@ -140,6 +164,12 @@ function ProductForm({ product = null, onSuccess, onCancel }) {
   // =========================================
 
   const selectedUnit = units.find((unit) => unit.id === form.unitId) || null;
+
+  const selectedCategory =
+    categories.find((category) => String(category.id) === String(form.categoryId)) || null;
+
+  // Unidad fija por la categoría (no se elige).
+  const unitLocked = isUnitOnlyCategory(selectedCategory);
 
   // Por unidad o por paquete: solo enteros. Kilos o litros: decimales.
   const wholeUnit = selectedUnit
@@ -414,9 +444,7 @@ function ProductForm({ product = null, onSuccess, onCancel }) {
                 ))}
               </select>
 
-              {/^caf[eé]$/i.test(
-                categories.find((c) => String(c.id) === String(form.categoryId))?.name?.trim() ?? "",
-              ) && (
+              {/^caf[eé]$/i.test(selectedCategory?.name?.trim() ?? "") && (
                 <small className="field-help">
                   Un producto por tamaño, con la onza en el nombre y contado por
                   Unidad: «Tinto 3 oz», «Café con leche 7 oz».
@@ -432,6 +460,7 @@ function ProductForm({ product = null, onSuccess, onCancel }) {
                 name="unitId"
                 value={form.unitId}
                 onChange={handleChange}
+                disabled={unitLocked}
                 required
               >
                 {!form.unitId && <option value="">Seleccionar unidad</option>}
@@ -444,7 +473,9 @@ function ProductForm({ product = null, onSuccess, onCancel }) {
               </select>
 
               <small className="field-help">
-                {isEditing
+                {unitLocked
+                  ? `Los productos de ${selectedCategory.name} se cuentan por Unidad.`
+                  : isEditing
                   ? "Si el producto ya tiene existencias o movimientos, la unidad no se puede cambiar."
                   : wholeUnit
                     ? "Lo que se vende (tinto, empanadas, gaseosas) va por Unidad: solo números enteros."
