@@ -226,8 +226,12 @@ const checked = (page, name) => page.getByRole('radio', { name, exact: true }).g
 
         await goSell(admin);
         const tabs = await admin.locator('.product-tab').allInnerTexts();
-        const expected = ['Comida', 'Bebidas', 'Café', 'Cerveza', 'Insumos y desechables', 'Almuerzos'];
-        check(expected.every((name, i) => tabs[i]?.trim() === name), `Vender muestra las categorías en orden: ${tabs.join(', ')}`);
+        const expected = ['Comida', 'Bebidas', 'Café', 'Cerveza', 'Almuerzos'];
+        check(tabs.length === expected.length && expected.every((name, i) => tabs[i]?.trim() === name),
+            `Vender muestra las categorías en orden y sin Insumos: ${tabs.join(', ')}`);
+        await admin.fill('input[type="search"]', SALSERA.name);
+        check(await visible(admin.getByText('No hay productos disponibles.')), 'los insumos (salsera) no salen al buscar en Vender');
+        await admin.fill('input[type="search"]', '');
         await admin.locator('.product-tab', { hasText: 'Cerveza' }).click();
         check(await visible(admin.getByText('No hay productos disponibles.')), 'las categorías sin productos también se ven (Cerveza)');
     });

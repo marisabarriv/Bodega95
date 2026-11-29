@@ -32,6 +32,13 @@ import TourButton from "../components/TourButton";
 import SalePaymentOptions from "../components/SalePaymentOptions";
 import { DELIVERY_FEE } from "../utils/salePayment";
 
+/**
+ * Categorías que no se venden: los insumos (vasos, café molido, leche...)
+ * se compran y se cuentan en Inventario, pero no salen en Vender.
+ */
+const isNotForSaleCategory = (category) =>
+  String(category?.name || "").trim().toLowerCase().startsWith("insumos");
+
 // Bodega 95: por defecto efectivo y mesa, para no frenar la caja.
 const DEFAULT_PAYMENT = {
   paymentMethod: "CASH",
@@ -61,6 +68,10 @@ function NewSalePage() {
 
   const searchInputRef = useRef(null);
   const submittingRef = useRef(false);
+
+  // Productos de categorías que no se venden (Insumos): no salen en Vender,
+  // pero si se escanean se avisa qué son en vez de "no existe".
+  const notForSaleRef = useRef([]);
 
   // =========================================
   // DATOS
@@ -132,19 +143,30 @@ function NewSalePage() {
   };
 
   const applyCatalog = (productsData, categoriesData, inventoryData) => {
-    // Solo productos activos se pueden vender.
+    const allCategories = Array.isArray(categoriesData) ? [...categoriesData] : [];
+
+    const notForSaleIds = new Set(
+      allCategories
+        .filter(isNotForSaleCategory)
+        .map((category) => String(category.id)),
+    );
+
+    // Solo productos activos y de categorías que se venden.
     const activeProducts = (Array.isArray(productsData) ? productsData : []).filter(
       (product) => product.active !== false,
     );
-    setProducts(activeProducts);
+    setProducts(
+      activeProducts.filter((product) => !notForSaleIds.has(String(product.categoryId))),
+    );
+    notForSaleRef.current = activeProducts.filter((product) =>
+      notForSaleIds.has(String(product.categoryId)),
+    );
 
-    // Todas las categorías activas, aunque todavía no tengan productos,
-    // en el orden del local (Comida, Bebidas, Café y luego las demás:
-    // displayOrder, que fija el servidor).
-    const activeCategories = (
-      Array.isArray(categoriesData) ? [...categoriesData] : []
-    )
-      .filter((category) => category.active !== false)
+    // Todas las categorías activas que se venden, aunque todavía no tengan
+    // productos, en el orden del local (Comida, Bebidas, Café y luego las
+    // demás: displayOrder, que fija el servidor). Insumos no sale.
+    const activeCategories = allCategories
+      .filter((category) => category.active !== false && !isNotForSaleCategory(category))
       .sort(
         (a, b) =>
           Number(a.displayOrder ?? 0) - Number(b.displayOrder ?? 0) ||
@@ -518,6 +540,20 @@ function NewSalePage() {
   // El lector escribe el código y pulsa Enter.
   // =========================================
 
+  /** Si el código es de un insumo (no se vende), el mensaje lo dice. */
+  const notFoundMessage = (rawCode) => {
+    const code = String(rawCode || "").trim().toLowerCase();
+    const supply = notForSaleRef.current.find(
+      (product) =>
+        String(product.barcode || "").toLowerCase() === code ||
+        String(product.internalCode || "").toLowerCase() === code,
+    );
+
+    return supply
+      ? `"${supply.name}" es un insumo y no se vende.`
+      : null;
+  };
+
   /** Busca por código de barras o código interno. */
   const findByCode = (rawCode) => {
     const code = String(rawCode || "").trim().toLowerCase();
@@ -554,7 +590,9 @@ function NewSalePage() {
       handleAddToCart(match);
       setSearch("");
     } else if (filteredProducts.length === 0) {
-      setCartMessage(`No hay ningún producto con el código "${typed}".`);
+      setCartMessage(
+        notFoundMessage(typed) || `No hay ningún producto con el código "${typed}".`,
+      );
     }
   };
 
@@ -568,8 +606,9 @@ function NewSalePage() {
       handleAddToCart(match);
     } else {
       setCartMessage(
-        `No hay ningún producto con el código "${code}". ` +
-          "Revisa que el producto tenga ese código de barras en Productos.",
+        notFoundMessage(code) ||
+          `No hay ningún producto con el código "${code}". ` +
+            "Revisa que el producto tenga ese código de barras en Productos.",
       );
     }
 

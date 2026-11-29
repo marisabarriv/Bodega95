@@ -214,7 +214,7 @@ Cada entrada (+) y salida (−) queda con su origen (venta, compra o ajuste), la
 
 **Café:** cada tamaño es un producto con su precio y se cuenta por unidad, con la onza en el nombre: *Tinto 3 oz*, *Café con leche 7 oz*. En la caja se toca el producto y suma una unidad.
 
-Los desechables (vasos, bolsas, salseras) se crean en **Insumos y desechables** para controlar su inventario con compras y ajustes.
+Los desechables (vasos, bolsas, salseras) se crean en **Insumos y desechables** para controlar su inventario con compras y ajustes. Los insumos **no se venden**: esa categoría y sus productos no salen en **Vender** (si se escanea uno, la app avisa que es un insumo).
 
 - **Editar** cambia nombre, precio, mínimo o código. Las ventas anteriores **conservan el precio con que se vendieron**.
 - **Desactivar:** en *Editar*, quita la marca **Producto activo**. Deja de aparecer para vender, pero su historial se conserva. Se ve en el filtro **Inactivos**, desde donde se puede reactivar.
