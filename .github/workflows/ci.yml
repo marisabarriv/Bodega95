@@ -3,7 +3,7 @@
 # En cada push y pull request:
 #   1. Backend: pruebas automáticas contra PostgreSQL.
 #   2. Frontend: lint y compilación.
-#   3. Punta a punta: ventas sin conexión en un navegador real.
+#   3. Punta a punta: ventas sin conexión y ensayo de aceptación en un navegador real.
 #   4. Dependencias: vulnerabilidades conocidas en backend y frontend (OSV).
 #   5. Kit de producción: Docker, HTTPS, aceptación y restauración.
 # Todo usa bases de datos temporales de GitHub; nunca datos reales.
@@ -111,7 +111,7 @@ jobs:
           exit 127
 
   e2e:
-    name: Punta a punta (ventas sin conexión)
+    name: Punta a punta (sin conexión y aceptación)
     runs-on: ubuntu-latest
     needs: [backend, frontend]
     services:
@@ -180,13 +180,14 @@ jobs:
           timeout 120 bash -c 'until curl -sf http://localhost:8080/actuator/health | grep -q "\"status\":\"UP\"}$"; do sleep 2; done'
           timeout 60 bash -c 'until curl -s -o /dev/null http://localhost:4173/; do sleep 2; done'
 
-      - name: Prueba de punta a punta
+      - name: Prueba de punta a punta (sin conexión)
         working-directory: frontend
         env:
           E2E_SCREENSHOTS: ${{ runner.temp }}
         run: node e2e/offline-sync.e2e.cjs
 
-      - name: Ensayo de aceptación (24 escenarios por la interfaz)
+      # Cierra la caja de hoy (uno por día): necesita la base nueva de este trabajo.
+      - name: Ensayo de aceptación por la interfaz (escenarios de Bodega 95)
         working-directory: frontend
         env:
           ACCEPT_SHOTS: ${{ runner.temp }}/aceptacion
@@ -218,7 +219,7 @@ jobs:
     env:
       # El kit guarda las fechas en hora de Colombia. El navegador de las
       # pruebas debe usar la misma: en UTC, desde las 7 p. m. ya es "mañana"
-      # y "Vendido hoy" daba $0 (escenario 13).
+      # y el desglose de "hoy" no cuadraba con la caja (escenarios 07 y 08).
       TZ: America/Bogota
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
