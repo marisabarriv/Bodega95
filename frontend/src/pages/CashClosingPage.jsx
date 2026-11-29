@@ -23,23 +23,12 @@ const formatDay = (value) => (value ? value.split("-").reverse().join("/") : "")
 
 const round2 = (value) => Math.round(Number(value) * 100) / 100;
 
-// Base de caja que se usó la última vez (comodidad de este dispositivo).
-const BASE_KEY = "bodega95.cashBase";
-
-function readSavedBase() {
-    try {
-        return window.localStorage.getItem(BASE_KEY) ?? "";
-    } catch {
-        return "";
-    }
-}
-
-function saveBase(value) {
-    try {
-        window.localStorage.setItem(BASE_KEY, String(value));
-    } catch {
-        // Sin almacenamiento: solo se pierde la sugerencia.
-    }
+/** "2026-12-02" → "2026-12-01" (día anterior, sin pasar por UTC). */
+function previousDay(value) {
+    const [y, m, d] = value.split("-").map(Number);
+    const date = new Date(y, m - 1, d - 1);
+    const pad = (n) => String(n).padStart(2, "0");
+    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
 /** Diferencia: verde si cuadra, amarillo si sobra, rojo si falta. */
@@ -81,8 +70,9 @@ function CashClosingPage() {
 
     // Cierre
     const [form, setForm] = useState(() => ({
-        openingBase: readSavedBase(),
+        openingBase: "",
         countedCash: "",
+        cashLeft: "",
         countedTransfer: "",
         observations: "",
     }));
@@ -219,8 +209,16 @@ function CashClosingPage() {
     // CIERRE
     // =========================================
 
-    const base = round2(form.openingBase || 0);
+    // La base es lo que se dejó en la caja en el cierre anterior. Solo el
+    // primer día (sin cierres anteriores) se escribe a mano.
+    const firstClosing = preview != null && preview.openingBase == null;
+    const base = firstClosing
+        ? round2(form.openingBase || 0)
+        : round2(preview?.openingBase || 0);
     const counted = round2(form.countedCash || 0);
+    // Lo que se deja para mañana: vacío = todo lo contado.
+    const cashLeft = form.cashLeft === "" ? counted : round2(form.cashLeft);
+    const withdrawn = round2(counted - cashLeft);
     const hasTransferCount = form.countedTransfer !== "";
     const countedTransfer = round2(form.countedTransfer || 0);
 
@@ -235,12 +233,16 @@ function CashClosingPage() {
     const handleOpenConfirm = (event) => {
         event.preventDefault();
 
-        if (form.openingBase === "" || base < 0) {
+        if (firstClosing && (form.openingBase === "" || base < 0)) {
             setFormError("Escribe la base con la que abrió la caja (puede ser 0).");
             return;
         }
         if (form.countedCash === "" || counted < 0) {
             setFormError("Cuenta el efectivo de la caja y escribe el valor.");
+            return;
+        }
+        if (cashLeft < 0 || cashLeft > counted) {
+            setFormError("Lo que se deja en la caja debe estar entre $0 y lo que contaste.");
             return;
         }
         if (hasTransferCount && countedTransfer < 0) {
@@ -263,18 +265,20 @@ function CashClosingPage() {
         try {
             await CashService.close({
                 businessDate: day,
-                openingBase: base,
+                openingBase: firstClosing ? base : undefined,
                 countedCash: counted,
+                cashLeft,
                 countedTransfer: hasTransferCount ? countedTransfer : undefined,
                 observations: form.observations.trim() || undefined,
                 clientRequestId: closingRequestId.current,
             });
 
-            saveBase(base);
             closingRequestId.current = newClientRequestId();
             setForm((current) => ({
                 ...current,
+                openingBase: "",
                 countedCash: "",
+                cashLeft: "",
                 countedTransfer: "",
                 observations: "",
             }));
@@ -468,6 +472,10 @@ function CashClosingPage() {
                                 <div className="cash-line-total"><dt>Efectivo esperado</dt><dd>{money(saved.expectedCash)}</dd></div>
                                 <div><dt>Efectivo contado</dt><dd>{money(saved.countedCash)}</dd></div>
                                 <div><dt>Diferencia en efectivo</dt><dd><Difference value={saved.cashDifference} /></dd></div>
+                                <div><dt>Se dejó en la caja (base de mañana)</dt><dd>{money(saved.cashLeft)}</dd></div>
+                                {Number(saved.withdrawn) > 0 && (
+                                    <div><dt>Se retiró</dt><dd>{money(saved.withdrawn)}</dd></div>
+                                )}
                                 <div><dt>Nequi según el sistema</dt><dd>{money(saved.transferSales)}</dd></div>
                                 {saved.countedTransfer != null && (<>
                                     <div><dt>Nequi recibido</dt><dd>{money(saved.countedTransfer)}</dd></div>
@@ -487,8 +495,9 @@ function CashClosingPage() {
                     ) : (
                         <form className="cash-close-form" onSubmit={handleOpenConfirm}>
                             <div className="cash-close-fields">
+                                {firstClosing && (
                                 <label>
-                                    <span>Base con la que abrió la caja ($)</span>
+                                    <span>Base con la que abrió la caja ($) · solo el primer cierre</span>
                                     <input
                                         type="number"
                                         inputMode="numeric"
@@ -499,6 +508,7 @@ function CashClosingPage() {
                                         placeholder="Ej.: 200000"
                                     />
                                 </label>
+                                )}
                                 <label>
                                     <span>Efectivo contado en la caja ($)</span>
                                     <input
@@ -509,6 +519,18 @@ function CashClosingPage() {
                                         value={form.countedCash}
                                         onChange={(event) => setForm({ ...form, countedCash: event.target.value })}
                                         placeholder="Cuenta billetes y monedas"
+                                    />
+                                </label>
+                                <label>
+                                    <span>Se deja en la caja para mañana ($)</span>
+                                    <input
+                                        type="number"
+                                        inputMode="numeric"
+                                        min="0"
+                                        step="1000"
+                                        value={form.cashLeft}
+                                        onChange={(event) => setForm({ ...form, cashLeft: event.target.value })}
+                                        placeholder={form.countedCash !== "" ? `Todo: ${money(counted)}` : "Vacío = todo lo contado"}
                                     />
                                 </label>
                                 <label>
@@ -534,14 +556,36 @@ function CashClosingPage() {
                                 </label>
                             </div>
 
+                            {preview.openingBaseFrom &&
+                                preview.openingBaseFrom < previousDay(preview.businessDate) && (
+                                <p className="result error inv-result">
+                                    El último cierre fue el {formatDay(preview.openingBaseFrom)}: hay días sin
+                                    cierre. Revisen que la base esté bien.
+                                </p>
+                            )}
+
                             <dl className="cash-lines">
-                                <div><dt>Base inicial</dt><dd>{money(base)}</dd></div>
+                                <div>
+                                    <dt>
+                                        Base
+                                        {preview.openingBaseFrom && (
+                                            <small className="cash-base-from">
+                                                {" "}(se dejó al cerrar el {formatDay(preview.openingBaseFrom)})
+                                            </small>
+                                        )}
+                                    </dt>
+                                    <dd>{money(base)}</dd>
+                                </div>
                                 <div><dt>+ Ventas en efectivo</dt><dd>{money(preview.cashSales)}</dd></div>
                                 <div><dt>− Gastos de caja</dt><dd>{money(preview.cashExpenses)}</dd></div>
                                 <div className="cash-line-total"><dt>Efectivo esperado</dt><dd>{money(expectedCash)}</dd></div>
-                                {form.countedCash !== "" && (
+                                {form.countedCash !== "" && (<>
                                     <div><dt>Diferencia en efectivo</dt><dd><Difference value={cashDifference} /></dd></div>
-                                )}
+                                    <div><dt>Se deja para mañana</dt><dd>{money(cashLeft)}</dd></div>
+                                    {withdrawn > 0 && (
+                                        <div><dt>Se retira</dt><dd>{money(withdrawn)}</dd></div>
+                                    )}
+                                </>)}
                                 <div><dt>Nequi según el sistema</dt><dd>{money(preview.transferSales)}</dd></div>
                                 {hasTransferCount && (
                                     <div><dt>Diferencia en Nequi</dt><dd><Difference value={transferDifference} /></dd></div>
@@ -639,6 +683,8 @@ function CashClosingPage() {
                         <div className="cash-line-total"><dt>Efectivo esperado</dt><dd>{money(expectedCash)}</dd></div>
                         <div><dt>Efectivo contado</dt><dd>{money(counted)}</dd></div>
                         <div><dt>Diferencia</dt><dd><Difference value={cashDifference} /></dd></div>
+                        <div><dt>Se deja para mañana</dt><dd>{money(cashLeft)}</dd></div>
+                        {withdrawn > 0 && <div><dt>Se retira</dt><dd>{money(withdrawn)}</dd></div>}
                     </dl>
                     <div className="product-form-actions">
                         <button

@@ -22,4 +22,7 @@ public interface CashClosingRepository extends JpaRepository<CashClosing, UUID> 
             LocalDate from, LocalDate to);
 
     Optional<CashClosing> findByClientRequestId(UUID clientRequestId);
+
+    /** Último cierre antes de un día: de ahí sale la base de ese día. */
+    Optional<CashClosing> findFirstByBusinessDateBeforeOrderByBusinessDateDesc(LocalDate day);
 }

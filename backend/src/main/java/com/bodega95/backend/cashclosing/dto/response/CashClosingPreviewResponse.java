@@ -9,9 +9,15 @@ import java.util.List;
  * cashSalesMinusExpenses es el efectivo que debe haber además de la base:
  * ventas en efectivo - gastos de caja. Si el día ya se cerró, closing trae
  * el cierre guardado; si no, es null.
+ *
+ * openingBase: lo que se dejó en la caja en el cierre anterior
+ * (openingBaseFrom es la fecha de ese cierre). Ambos son null si no hay
+ * ningún cierre anterior: el primer día la base se escribe a mano.
  */
 public record CashClosingPreviewResponse(
         LocalDate businessDate,
+        BigDecimal openingBase,
+        LocalDate openingBaseFrom,
         long salesCount,
         BigDecimal totalSales,
         BigDecimal cashSales,

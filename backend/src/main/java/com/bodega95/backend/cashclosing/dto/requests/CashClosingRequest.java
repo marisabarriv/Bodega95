@@ -23,7 +23,11 @@ public class CashClosingRequest {
     /** Día que se cierra. Sin valor: hoy. */
     private LocalDate businessDate;
 
-    @NotNull(message = "La base inicial es obligatoria.")
+    /**
+     * Solo si no hay un cierre anterior (el primer día): base con la que
+     * abrió la caja. Si hay cierre anterior se ignora: la base es lo que se
+     * dejó en la caja en ese cierre.
+     */
     @DecimalMin(value = "0", message = "La base inicial no puede ser negativa.")
     private BigDecimal openingBase;
 
@@ -34,6 +38,13 @@ public class CashClosingRequest {
     /** Opcional: lo que se ve recibido en Nequi / transferencias. */
     @DecimalMin(value = "0", message = "Lo recibido por transferencia no puede ser negativo.")
     private BigDecimal countedTransfer;
+
+    /**
+     * Efectivo que se deja en la caja para mañana. Sin valor: todo lo
+     * contado. Lo que no se deja se registra como retirado.
+     */
+    @DecimalMin(value = "0", message = "Lo que se deja en la caja no puede ser negativo.")
+    private BigDecimal cashLeft;
 
     @Size(max = 255, message = "Las observaciones no pueden superar los 255 caracteres.")
     private String observations;

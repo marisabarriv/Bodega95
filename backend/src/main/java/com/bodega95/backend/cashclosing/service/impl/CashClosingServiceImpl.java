@@ -55,9 +55,12 @@ public class CashClosingServiceImpl implements CashClosingService {
         LocalDate day = resolveDay(date);
         SaleTotals sales = salesOf(day);
         BigDecimal expenses = expensesOf(day);
+        Optional<CashClosing> previous = previousClosing(day);
 
         return new CashClosingPreviewResponse(
                 day,
+                previous.map(CashClosing::getCashLeft).orElse(null),
+                previous.map(CashClosing::getBusinessDate).orElse(null),
                 sales.salesCount(),
                 money(sales.total()),
                 money(sales.cash()),
@@ -101,8 +104,28 @@ public class CashClosingServiceImpl implements CashClosingService {
         BigDecimal cashSales = money(sales.cash());
         BigDecimal transferSales = money(sales.transfer());
         BigDecimal expenses = expensesOf(day);
-        BigDecimal openingBase = money(request.getOpeningBase());
         BigDecimal countedCash = money(request.getCountedCash());
+
+        // La base es lo que se dejó en la caja en el cierre anterior. Solo
+        // el primer día (sin cierre anterior) se toma la que se escribió.
+        BigDecimal openingBase = previousClosing(day)
+                .map(CashClosing::getCashLeft)
+                .orElseGet(() -> {
+                    if (request.getOpeningBase() == null) {
+                        throw new BusinessException(
+                                "Es el primer cierre: escribe la base con la que abrió la caja.");
+                    }
+                    return money(request.getOpeningBase());
+                });
+
+        BigDecimal cashLeft = request.getCashLeft() == null
+                ? countedCash
+                : money(request.getCashLeft());
+
+        if (cashLeft.compareTo(countedCash) > 0) {
+            throw new BusinessException(
+                    "No se puede dejar en la caja más de lo que se contó.");
+        }
 
         BigDecimal expectedCash = openingBase.add(cashSales).subtract(expenses);
 
@@ -127,6 +150,8 @@ public class CashClosingServiceImpl implements CashClosingService {
                 .transferDifference(countedTransfer == null
                         ? null
                         : countedTransfer.subtract(transferSales))
+                .cashLeft(cashLeft)
+                .withdrawn(countedCash.subtract(cashLeft))
                 .observations(trimToNull(request.getObservations()))
                 .clientRequestId(request.getClientRequestId())
                 .createdBy(currentUser())
@@ -225,6 +250,10 @@ public class CashClosingServiceImpl implements CashClosingService {
         return day;
     }
 
+    private Optional<CashClosing> previousClosing(LocalDate day) {
+        return closingRepository.findFirstByBusinessDateBeforeOrderByBusinessDateDesc(day);
+    }
+
     private SaleTotals salesOf(LocalDate day) {
         return saleRepository.sumBetween(
                 day.atStartOfDay(), day.plusDays(1).atStartOfDay());
@@ -270,6 +299,8 @@ public class CashClosingServiceImpl implements CashClosingService {
                 c.getCashDifference(),
                 c.getCountedTransfer(),
                 c.getTransferDifference(),
+                c.getCashLeft(),
+                c.getWithdrawn(),
                 c.getObservations(),
                 usernameOf(c.getCreatedBy()),
                 c.getCreatedAt());

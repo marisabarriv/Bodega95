@@ -75,6 +75,14 @@ public class CashClosing extends AuditableEntity {
     @Column(name = "transfer_difference", precision = 12, scale = 2)
     private BigDecimal transferDifference;
 
+    /** Efectivo que se deja en la caja: la base del día siguiente. */
+    @Column(name = "cash_left", nullable = false, precision = 12, scale = 2)
+    private BigDecimal cashLeft;
+
+    /** Efectivo que se sacó al cerrar (contado - lo que se deja). */
+    @Column(name = "withdrawn", nullable = false, precision = 12, scale = 2)
+    private BigDecimal withdrawn;
+
     @Column(length = 255)
     private String observations;
 

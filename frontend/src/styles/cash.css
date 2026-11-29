@@ -291,3 +291,10 @@
         grid-column: 1 / -1;
     }
 }
+
+.cash-base-from {
+    color: var(--b95-text-muted);
+
+    font-size: 14px;
+    font-weight: 500;
+}

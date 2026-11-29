@@ -102,19 +102,30 @@ class CashClosingFlowTest extends IntegrationTestBase {
         assertThat(preview.expenses()).hasSize(1);
         assertThat(preview.closing()).isNull();
 
+        // La base sale del cierre anterior (la base de pruebas puede tener
+        // cierres viejos); si no hay ninguno, se usa la que se escribe.
+        BigDecimal base = preview.openingBase() != null
+                ? preview.openingBase()
+                : new BigDecimal("200000");
+        // esperado = base + 8.500 - 3.000; se cuentan 500 menos.
+        BigDecimal counted = base.add(new BigDecimal("5000"));
+
         UUID requestId = UUID.randomUUID();
         CashClosingRequest request = CashClosingRequest.builder()
                 .businessDate(day)
                 .openingBase(new BigDecimal("200000"))
-                .countedCash(new BigDecimal("205000"))
+                .countedCash(counted)
+                .cashLeft(new BigDecimal("150000").min(counted))
                 .countedTransfer(new BigDecimal("6500"))
                 .observations("  Todo bien  ")
                 .clientRequestId(requestId)
                 .build();
 
         CashClosingResponse closing = cashClosingService.close(request);
-        // esperado = 200.000 + 8.500 - 3.000 = 205.500; contado 205.000 → falta 500
-        assertThat(closing.expectedCash()).isEqualByComparingTo("205500");
+        assertThat(closing.openingBase()).isEqualByComparingTo(base);
+        assertThat(closing.expectedCash()).isEqualByComparingTo(base.add(new BigDecimal("5500")));
+        assertThat(closing.cashLeft()).isEqualByComparingTo(new BigDecimal("150000").min(counted));
+        assertThat(closing.withdrawn()).isEqualByComparingTo(counted.subtract(closing.cashLeft()));
         assertThat(closing.cashDifference()).isEqualByComparingTo("-500");
         assertThat(closing.transferDifference()).isEqualByComparingTo("0");
         assertThat(closing.observations()).isEqualTo("Todo bien");
@@ -142,21 +153,52 @@ class CashClosingFlowTest extends IntegrationTestBase {
     }
 
     @Test
-    void sinTransferenciaContadaNoSeCalculaSuDiferencia() {
+    void laBaseDeHoyEsLoQueSeDejoEnLaCajaAyerYSinTransferenciaNoHayDiferencia() {
 
-        LocalDate day = randomPastDay();
+        LocalDate yesterday = randomPastDay();
+        LocalDate today = yesterday.plusDays(1);
 
+        // Ayer: se contaron 60.000 y se dejaron 50.000 (se retiraron 10.000).
+        CashClosingResponse first = cashClosingService.close(CashClosingRequest.builder()
+                .businessDate(yesterday)
+                .openingBase(new BigDecimal("60000"))
+                .countedCash(new BigDecimal("60000"))
+                .cashLeft(new BigDecimal("50000"))
+                .build());
+        assertThat(first.withdrawn()).isEqualByComparingTo(
+                first.countedCash().subtract(new BigDecimal("50000")));
+
+        CashClosingPreviewResponse preview = cashClosingService.preview(today);
+        assertThat(preview.openingBase()).isEqualByComparingTo("50000");
+        assertThat(preview.openingBaseFrom()).isEqualTo(yesterday);
+
+        // Hoy: la base escrita se ignora; sin ventas se esperan 50.000.
         CashClosingResponse closing = cashClosingService.close(CashClosingRequest.builder()
-                .businessDate(day)
-                .openingBase(new BigDecimal("50000"))
+                .businessDate(today)
+                .openingBase(new BigDecimal("999999"))
                 .countedCash(new BigDecimal("50000"))
                 .build());
 
         assertThat(closing.salesCount()).isZero();
+        assertThat(closing.openingBase()).isEqualByComparingTo("50000");
         assertThat(closing.expectedCash()).isEqualByComparingTo("50000");
         assertThat(closing.cashDifference()).isEqualByComparingTo("0");
+        assertThat(closing.cashLeft()).as("sin valor: se deja todo").isEqualByComparingTo("50000");
+        assertThat(closing.withdrawn()).isEqualByComparingTo("0");
         assertThat(closing.countedTransfer()).isNull();
         assertThat(closing.transferDifference()).isNull();
+    }
+
+    @Test
+    void noSePuedeDejarMasDeLoContado() {
+
+        assertThatThrownBy(() -> cashClosingService.close(CashClosingRequest.builder()
+                .businessDate(randomPastDay())
+                .openingBase(BigDecimal.ZERO)
+                .countedCash(new BigDecimal("1000"))
+                .cashLeft(new BigDecimal("2000"))
+                .build()))
+                .isInstanceOf(BusinessException.class);
     }
 
     @Test

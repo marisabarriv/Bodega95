@@ -21,6 +21,8 @@ public record CashClosingResponse(
         BigDecimal cashDifference,
         BigDecimal countedTransfer,
         BigDecimal transferDifference,
+        BigDecimal cashLeft,
+        BigDecimal withdrawn,
         String observations,
         String createdByUsername,
         LocalDateTime createdAt) {

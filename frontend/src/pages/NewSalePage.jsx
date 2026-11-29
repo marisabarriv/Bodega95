@@ -31,6 +31,9 @@ import TourButton from "../components/TourButton";
 import SalePaymentOptions from "../components/SalePaymentOptions";
 import { DELIVERY_FEE } from "../utils/salePayment";
 
+// Orden de las categorías en Vender (las que no estén, al final).
+const CATEGORY_ORDER = ["café", "comida", "bebidas", "cerveza", "almuerzos", "insumos y desechables"];
+
 // Bodega 95: por defecto efectivo y mesa, para no frenar la caja.
 const DEFAULT_PAYMENT = {
   paymentMethod: "CASH",
@@ -132,22 +135,35 @@ function NewSalePage() {
 
   const applyCatalog = (productsData, categoriesData, inventoryData) => {
     // Solo productos activos se pueden vender.
-    setProducts(
-      (Array.isArray(productsData) ? productsData : []).filter(
-        (product) => product.active !== false,
-      ),
+    const activeProducts = (Array.isArray(productsData) ? productsData : []).filter(
+      (product) => product.active !== false,
     );
+    setProducts(activeProducts);
+
+    // Solo las categorías que tienen productos para vender, en el orden
+    // del local (las demás, después, por nombre).
+    const withProducts = new Set(
+      activeProducts.map((product) => String(product.categoryId)),
+    );
+    const rank = (category) => {
+      const index = CATEGORY_ORDER.indexOf(
+        String(category.name || "").trim().toLowerCase(),
+      );
+      return index === -1 ? CATEGORY_ORDER.length : index;
+    };
 
     const activeCategories = (
       Array.isArray(categoriesData) ? [...categoriesData] : []
     )
-      .filter((category) => category.active !== false)
-      .sort((a, b) => {
-        const nameA = String(a.name || "").trim().toLowerCase();
-        const nameB = String(b.name || "").trim().toLowerCase();
-
-        return nameA.localeCompare(nameB, "es");
-      });
+      .filter(
+        (category) =>
+          category.active !== false && withProducts.has(String(category.id)),
+      )
+      .sort(
+        (a, b) =>
+          rank(a) - rank(b) ||
+          String(a.name || "").localeCompare(String(b.name || ""), "es"),
+      );
 
     setCategories(activeCategories);
 
