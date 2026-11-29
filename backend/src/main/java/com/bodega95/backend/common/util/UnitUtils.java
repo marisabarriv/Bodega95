@@ -24,10 +24,10 @@ public final class UnitUtils {
             Set.of("unidad", "paquete");
 
     private static final Set<String> DECIMAL_ABBREVIATIONS =
-            Set.of("kg", "g", "l", "ml", "m");
+            Set.of("kg", "g", "l", "ml", "oz", "m");
 
     private static final Set<String> DECIMAL_NAME_WORDS =
-            Set.of("kilogramo", "gramo", "litro", "mililitro", "metro");
+            Set.of("kilogramo", "gramo", "litro", "mililitro", "onza", "metro");
 
     /** true si la unidad se cuenta en enteros (und, #, paq). */
     public static boolean isWholeUnit(Unit unit) {
@@ -40,7 +40,7 @@ public final class UnitUtils {
                 || nameContainsAny(unit, WHOLE_NAME_WORDS);
     }
 
-    /** true si la unidad admite decimales (kg, g, L, ml y m). */
+    /** true si la unidad admite decimales (kg, g, L, ml, oz y m). */
     public static boolean isDecimalUnit(Unit unit) {
 
         if (unit == null || isWholeUnit(unit)) {

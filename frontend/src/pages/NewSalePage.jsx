@@ -31,9 +31,6 @@ import TourButton from "../components/TourButton";
 import SalePaymentOptions from "../components/SalePaymentOptions";
 import { DELIVERY_FEE } from "../utils/salePayment";
 
-// Orden de las categorías en Vender (las que no estén, al final).
-const CATEGORY_ORDER = ["café", "comida", "bebidas", "cerveza", "almuerzos", "insumos y desechables"];
-
 // Bodega 95: por defecto efectivo y mesa, para no frenar la caja.
 const DEFAULT_PAYMENT = {
   paymentMethod: "CASH",
@@ -140,28 +137,16 @@ function NewSalePage() {
     );
     setProducts(activeProducts);
 
-    // Solo las categorías que tienen productos para vender, en el orden
-    // del local (las demás, después, por nombre).
-    const withProducts = new Set(
-      activeProducts.map((product) => String(product.categoryId)),
-    );
-    const rank = (category) => {
-      const index = CATEGORY_ORDER.indexOf(
-        String(category.name || "").trim().toLowerCase(),
-      );
-      return index === -1 ? CATEGORY_ORDER.length : index;
-    };
-
+    // Todas las categorías activas, aunque todavía no tengan productos,
+    // en el orden del local (Comida, Bebidas, Café y luego las demás:
+    // displayOrder, que fija el servidor).
     const activeCategories = (
       Array.isArray(categoriesData) ? [...categoriesData] : []
     )
-      .filter(
-        (category) =>
-          category.active !== false && withProducts.has(String(category.id)),
-      )
+      .filter((category) => category.active !== false)
       .sort(
         (a, b) =>
-          rank(a) - rank(b) ||
+          Number(a.displayOrder ?? 0) - Number(b.displayOrder ?? 0) ||
           String(a.name || "").localeCompare(String(b.name || ""), "es"),
       );
 

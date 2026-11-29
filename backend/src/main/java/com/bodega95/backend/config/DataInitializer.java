@@ -94,27 +94,28 @@ public class DataInitializer implements CommandLineRunner {
     // =========================================
 
     /**
-     * Categorías de Bodega 95. Solo se crean si no existen (por nombre),
-     * así que no tocan las que el administrador ya editó.
-     * No se crean "Tela" ni "Manta".
+     * Categorías de Bodega 95, en el orden en que salen en Vender:
+     * Comida, Bebidas y Café primero; las demás después. Solo se crean si
+     * no existen (por nombre), así que no tocan las que el administrador
+     * ya editó. No se crean "Tela" ni "Manta".
      */
     private void createProductCategories() {
 
         createProductCategory(
-                "Café",
-                "Tinto, café con leche y demás bebidas calientes.",
-                1
-        );
-
-        createProductCategory(
                 "Comida",
                 "Empanadas, deditos de queso, buñuelos, pastelitos y combos.",
-                2
+                1
         );
 
         createProductCategory(
                 "Bebidas",
                 "Gaseosas, jugos y agua.",
+                2
+        );
+
+        createProductCategory(
+                "Café",
+                "Tinto y café con leche. Un producto por tamaño: «Tinto 3 oz».",
                 3
         );
 
@@ -290,7 +291,8 @@ public class DataInitializer implements CommandLineRunner {
 
     /**
      * Unidades de Bodega 95. "und" y "paq" se cuentan en enteros;
-     * "kg" y "L" admiten decimales (ver UnitUtils).
+     * "kg", "L" y "oz" (onzas, para el café) admiten decimales
+     * (ver UnitUtils).
      */
     private void createUnits() {
 
@@ -312,6 +314,11 @@ public class DataInitializer implements CommandLineRunner {
         createUnit(
                 "Paquete",
                 "paq"
+        );
+
+        createUnit(
+                "Onza",
+                "oz"
         );
     }
 

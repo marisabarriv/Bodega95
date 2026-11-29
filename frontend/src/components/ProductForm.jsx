@@ -415,6 +415,14 @@ function ProductForm({ product = null, onSuccess, onCancel }) {
                 ))}
               </select>
 
+              {/^caf[eé]$/i.test(
+                categories.find((c) => String(c.id) === String(form.categoryId))?.name?.trim() ?? "",
+              ) && (
+                <small className="field-help">
+                  Un producto por tamaño, con la onza en el nombre y contado por
+                  Unidad: «Tinto 3 oz», «Café con leche 7 oz».
+                </small>
+              )}
             </div>
 
             <div className="form-group">
@@ -441,7 +449,7 @@ function ProductForm({ product = null, onSuccess, onCancel }) {
                   ? "Si el producto ya tiene existencias o movimientos, la unidad no se puede cambiar."
                   : wholeUnit
                     ? "Lo que se vende (tinto, empanadas, gaseosas) va por Unidad: solo números enteros."
-                    : "Por kilo o litro se pueden usar decimales (por ejemplo 2,5)."}
+                    : "Por kilo, litro u onza se pueden usar decimales (por ejemplo 2,5)."}
               </small>
             </div>
           </div>

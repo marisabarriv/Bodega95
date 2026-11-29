@@ -36,7 +36,7 @@ Bodega 95 reemplaza los registros a mano del local por una app web sencilla que 
 | **Caja** | Gastos pagados con la plata de la caja y **cierre diario**: la base sale sola del cierre anterior, se cuenta el efectivo, se compara con lo esperado (verde, amarillo o rojo) y se anota cuánto se deja para mañana. También compara lo recibido por Nequi. Por ahora solo los socios cierran; el empleado solo anota gastos. |
 | **Inventario** | Existencias, alertas de stock bajo, ajustes por conteo con motivo fijo (Dañado, Vencido, Consumo de socios o empleado, Error de conteo, Otro) e historial de movimientos. Aviso **Vencen pronto** con los lotes que vencen en 3 días. |
 | **Compras** (socios) | Proveedor, socio que pagó, medio de pago, compra **por paquete** (calcula el costo por unidad) y fecha de vencimiento por lote. Actualiza el costo del producto. |
-| **Productos** (socios) | Categorías Café, Comida, Bebidas, Cerveza, Insumos y desechables y Almuerzos; unidades und, kg, L y paq; código de barras; activar y desactivar. |
+| **Productos** (socios) | Categorías Comida, Bebidas, Café, Cerveza, Insumos y desechables y Almuerzos (en ese orden en Vender); unidades und, kg, L, paq y oz; el café, un producto por tamaño («Tinto 3 oz»); código de barras; activar y desactivar. |
 | **Usuarios** (socios) | Registro del vendedor con aprobación, roles, restablecer contraseña, perfil con foto. |
 | **App instalable** | Se instala en el celular como una app, con el nombre y los colores de Bodega 95. |
 | **Copias de seguridad** | Copias automáticas y prueba de restauración (`docs/09-copias-de-seguridad.md`). |

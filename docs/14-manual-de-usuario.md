@@ -65,7 +65,7 @@ Junto al título de cada sección está el botón **¿Cómo se usa?**. Abre un r
 
 ## 2. Vender
 
-1. En **Nueva venta**, elige la categoría (**Café**, **Comida**, **Bebidas**, **Cerveza**…) o busca el producto por nombre o código. Con lector de códigos, escanea: el producto entra solo al carrito. En el celular puedes pulsar **Escanear con cámara**. Solo aparecen las categorías que tienen productos.
+1. En **Nueva venta**, elige la categoría (**Comida**, **Bebidas**, **Café**, **Cerveza**…) o busca el producto por nombre o código. Con lector de códigos, escanea: el producto entra solo al carrito. En el celular puedes pulsar **Escanear con cámara**. Aparecen todas las categorías, aunque todavía no tengan productos.
 2. Pulsa **Agregar**. En el carrito:
    - **− / +** cambian la cantidad.
    - **Quitar** saca el producto.
@@ -193,11 +193,13 @@ Cada entrada (+) y salida (−) queda con su origen (venta, compra o ajuste), la
 **+ Crear producto:**
 
 - **Nombre:** único; no puede haber dos productos con el mismo nombre.
-- **Categoría:** Café, Comida, Bebidas, Cerveza, Insumos y desechables o Almuerzos.
-- **Se cuenta por:** **Unidad (und)** (viene marcado), Paquete (paq), Kilogramo (kg) o Litro (L). En und y paq solo se aceptan números enteros. La unidad no se puede cambiar después de que el producto tenga movimientos.
+- **Categoría:** Comida, Bebidas, Café, Cerveza, Insumos y desechables o Almuerzos.
+- **Se cuenta por:** **Unidad (und)** (viene marcado), Paquete (paq), Kilogramo (kg), Litro (L) u Onza (oz). En und y paq solo se aceptan números enteros. La unidad no se puede cambiar después de que el producto tenga movimientos.
 - **Precio** de venta.
 - **Stock inicial** y **stock mínimo**, para la alerta de *Stock bajo*.
 - **Código de barras** (opcional). Se puede escanear.
+
+**Café:** cada tamaño es un producto con su precio y se cuenta por unidad, con la onza en el nombre: *Tinto 3 oz*, *Café con leche 7 oz*. En la caja se toca el producto y suma una unidad.
 
 Los desechables (vasos, bolsas, salseras) se crean en **Insumos y desechables** para controlar su inventario con compras y ajustes.
 

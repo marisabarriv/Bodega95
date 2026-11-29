@@ -19,6 +19,25 @@ class InitialCatalogTest extends IntegrationTestBase {
     }
 
     @Test
+    void comidaBebidasYCafeVanPrimero() {
+        int comida = order("Comida");
+        int bebidas = order("Bebidas");
+        int cafe = order("Café");
+
+        assertThat(comida).isLessThan(bebidas);
+        assertThat(bebidas).isLessThan(cafe);
+        for (String other : new String[] { "Cerveza", "Insumos y desechables", "Almuerzos" }) {
+            assertThat(order(other)).as(other).isGreaterThan(cafe);
+        }
+    }
+
+    private int order(String name) {
+        return categoryRepository.findAll().stream()
+                .filter(category -> category.getName().equalsIgnoreCase(name))
+                .findFirst().orElseThrow().getDisplayOrder();
+    }
+
+    @Test
     void creaLasUnidadesDeBodega95() {
         // "Unidad" es "und" (o "#" en una base antigua donde ya existía).
         assertThat(unitRepository.findByNameIgnoreCase("Unidad"))
@@ -32,5 +51,7 @@ class InitialCatalogTest extends IntegrationTestBase {
                 .hasValueSatisfying(unit -> assertThat(UnitUtils.isDecimalUnit(unit)).isTrue());
         assertThat(unitRepository.findByAbbreviationIgnoreCase("paq"))
                 .hasValueSatisfying(unit -> assertThat(UnitUtils.isWholeUnit(unit)).isTrue());
+        assertThat(unitRepository.findByAbbreviationIgnoreCase("oz"))
+                .hasValueSatisfying(unit -> assertThat(UnitUtils.isDecimalUnit(unit)).isTrue());
     }
 }

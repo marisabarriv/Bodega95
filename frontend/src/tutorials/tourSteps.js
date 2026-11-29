@@ -31,7 +31,7 @@ const TOURS = {
             {
                 target: ".product-tabs",
                 title: "Elige la categoría",
-                text: "Pulsa Café, Comida, Bebidas o Cerveza para ver solo esos productos.",
+                text: "Pulsa Comida, Bebidas, Café o Cerveza para ver solo esos productos.",
             },
             {
                 target: ".products-grid",
@@ -86,7 +86,7 @@ const TOURS = {
             {
                 target: ".inv-filters",
                 title: "Filtra la lista",
-                text: "Elige qué ver: todos, una categoría (Café, Comida, Bebidas...) o los productos inactivos.",
+                text: "Elige qué ver: todos, una categoría (Comida, Bebidas, Café...) o los productos inactivos.",
             },
             {
                 target: ".inv-search",
